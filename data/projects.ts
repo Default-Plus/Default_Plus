@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Dexie.js(IndexedDB) 로컬 우선 저장소와 Google Drive API v3(appDataFolder) 3-Way 메타데이터 Diff 동기화 엔진 구축 및 오프라인 동시 수정 시 충돌 사본 자동 보존",
       "웹/데스크탑(GIS)과 네이티브 모바일(RFC 7636 OAuth 2.0 PKCE + 시스템 브라우저) 크로스플랫폼 인증 및 Tiptap 인라인 체크리스트·날짜 트리거 에디터 구현",
-      "단일 Next.js 코드베이스 기반 Electron(로컬 정적 서버·자동 업데이트) 및 Capacitor(Android/iOS) 패키징과 GitHub Actions 통합 릴리즈(.exe / .apk) 자동화",
+      "단일 Next.js 코드베이스 기반 Electron(로컬 정적 서버·자동 업데이트) 및 Capacitor(Android/iOS) 패키징과 GitHub Actions 서명 릴리즈(.exe / Release Keystore 서명 .apk) 자동화",
     ],
     architecture: [
       {
@@ -107,9 +107,9 @@ export const PROJECTS: Project[] = [
       },
       {
         layer: "Distribution",
-        title: "Web/PWA · Electron · Capacitor CI/CD",
+        title: "Web/PWA · Electron · Capacitor Signed CI/CD",
         detail:
-          "버전 태그(`v*`) 푸시 시 GitHub Actions가 Windows NSIS `.exe`와 Android `.apk`를 동시 빌드·릴리즈",
+          "버전 태그(`v*`) 푸시 시 GitHub Actions가 Windows NSIS `.exe`와 Release Keystore 서명 Android `.apk`(SemVer `versionCode` 자동 동기화)를 동시 빌드·릴리즈",
       },
     ],
     decisions: [
@@ -127,6 +127,13 @@ export const PROJECTS: Project[] = [
         rationale:
           "타이포그래피와 에디터 일관성, 유지보수 속도를 높이기 위해 웹 코어를 공유하고 인증(PKCE)·알림·자동 업데이트만 플랫폼 브릿지로 분리했습니다.",
       },
+      {
+        topic: "앱 서명 및 릴리즈 보안 파이프라인",
+        considered: "CI 기본 `assembleDebug` 임시 키 빌드 또는 키스토어 저장소 직접 포함",
+        chosen: "외부 격리 Release Keystore(`.jks`) + GitHub Secrets(Base64) 런타임 주입·즉시 파기",
+        rationale:
+          "원본 키스토어는 저장소와 물리적으로 격리 보관하고, CI 빌드 시에만 임시 디코딩 후 `if: always()` 단계로 즉시 삭제해 보안을 유지하면서 고정 SHA-1/SHA-256 지문과 무중단 덮어쓰기 업데이트를 확보했습니다.",
+      },
     ],
     troubleshooting: [
       {
@@ -141,6 +148,12 @@ export const PROJECTS: Project[] = [
         solution:
           "마지막 동기화 스냅샷(`baseIndex`) 대비 로컬·원격 양쪽 모두 변경된 경우 최신 `updatedAt`을 본문으로 유지하고, 이전 버전은 `(충돌 사본)`으로 자동 복제·업로드해 데이터 유실을 차단했습니다.",
       },
+      {
+        problem:
+          "CI의 `assembleDebug` 빌드는 러너마다 임시 키가 달라져 새 버전 APK 업데이트 시 기존 앱과 서명이 충돌(로컬 데이터 유실)하고 Android Google OAuth SHA-1 인증이 깨지는 문제",
+        solution:
+          "전용 PKCS#12 Release Keystore와 `assembleRelease` 파이프라인으로 전환하고, `build.gradle`이 `package.json`의 SemVer 버전을 파싱해 `versionCode`를 자동 동기화하며 고정 SHA-1/SHA-256 지문을 Google OAuth·Android Developer Console에 연동해 해결했습니다.",
+      },
     ],
     techStack: [
       "Next.js 15",
@@ -150,6 +163,7 @@ export const PROJECTS: Project[] = [
       "Google Drive API",
       "Electron",
       "Capacitor",
+      "GitHub Actions",
     ],
     githubUrl: "https://github.com/Default-Plus/yeobaek",
     demoUrl: "https://yeobaek-theta.vercel.app/",
@@ -270,6 +284,118 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "03",
+    slug: "chan-fridge",
+    title: "찬 (Chan)",
+    subtitle: "One-Line Natural-Language Fridge, Expiry D-Day & Shopping Loop PWA",
+    category: "Everyday Utility / Local-First PWA",
+    filterCategory: "Product & Web",
+    status: "Live",
+    accent: "emerald",
+    year: "2026",
+    description:
+      "한 줄 자연어 입력으로 식재료·소비기한(D-day)·장보기 순환까지 챙기는 Local-First 모바일 PWA",
+    overview:
+      "자취생과 1~2인 가구가 냉장고 속 식재료의 소비기한을 놓쳐 폐기하는 낭비를 줄이기 위해 설계한 모바일 퍼스트 PWA 웹앱입니다. 외부 API 호출 없이 즉시 동작하는 한국어 자연어 퀵 입력 파서, 소비 완료·폐기 시 장보기 리스트로 이어지는 순환 루프, 기기 기본 캘린더 연동(.ics), 그리고 추후 클라우드 DB 교체가 용이한 Repository 추상화 레이어를 경량 번들 안에 완결했습니다.",
+    role: "Solo Product Design, Brand Identity & Frontend Architecture",
+    metrics: [
+      { label: "Quick Parser", value: "0ms Korean NL Engine" },
+      { label: "Storage Layer", value: "Repository + LocalStorage" },
+      { label: "Bundle Size", value: "129 kB First Load JS" },
+    ],
+    highlights: [
+      "\"삼겹살 냉동 3팩 14일\", \"두부 2모 내일\", \"계란 10구 2026-12-10\" 등 자연어 한 줄에서 재료명·수량·단위·보관위치·소비기한과 카테고리를 0ms로 추출하는 클라이언트 파서 및 실시간 프리뷰 구현",
+      "보관→소비/폐기(Undo 지원)→장보기 담기→일괄 냉장고 재등록으로 이어지는 생활 순환 UX와 월간 소비율 리포트, 원클릭 커스텀 프리셋, JSON 백업/복원 구축",
+      "오프라인 셸 캐싱 Service Worker, 시스템 연동 3모드 다크 UI(FOUC 방지), RFC 5545 .ics 캘린더 알림 내보내기 및 '열린 냉장고 빛' 모티프의 정밀 SVG 브랜드 아이덴티티 직접 제작",
+    ],
+    architecture: [
+      {
+        layer: "Quick Parser",
+        title: "Korean Natural-Language Rule Engine",
+        detail:
+          "보관위치(냉장/냉동/실온) → 절대·상대 날짜(YYYY-MM-DD·내일·N일·N주) → 수량·단위(3팩·2모)를 순차 추출하고 기본값(냉장·+7일) 자동 보정",
+      },
+      {
+        layer: "Data Layer",
+        title: "FridgeRepository → LocalStorage Adapter",
+        detail:
+          "Promise 기반 Repository 인터페이스로 영속 계층을 분리해 무비용 오프라인 CRUD와 하위 호환 스키마 정규화, 추후 Supabase 교체 대비",
+      },
+      {
+        layer: "Core Loop & ICS",
+        title: "Shopping Cycle & RFC 5545 Calendar Export",
+        detail:
+          "소비·폐기 토스트에서 장보기 목록으로 즉시 연결하고, 임박 재료 일정을 하루 전 오전 9시 VALARM 포함 .ics 파일로 내보내기",
+      },
+      {
+        layer: "PWA & Theme",
+        title: "Offline Service Worker & Anti-FOUC Dark Mode",
+        detail:
+          "정적 앱 셸 캐싱으로 비행기 모드에서도 완전 동작하며, 인라인 테마 초기화 스크립트와 상태 배지 대비 보정으로 다크/라이트 전환 완성도 확보",
+      },
+    ],
+    decisions: [
+      {
+        topic: "초기 MVP 영속화 및 백엔드 전략",
+        considered: "초기부터 인증·중앙 DB 서버 및 Web Push 서버 운영",
+        chosen: "Repository 패턴 + LocalStorage + JSON 백업 + 클라이언트 .ics 알림",
+        rationale:
+          "로그인 마찰 없이 설치 즉시 오프라인 마트·주방에서 사용할 수 있는 속도를 우선하고, 데이터 접근을 비동기 Repository 인터페이스로 격리해 향후 Supabase 동기화 확장을 용이하게 했습니다.",
+      },
+      {
+        topic: "PWA 캐싱 구성 방식",
+        considered: "빌드 플러그인 기반 Workbox/Serwist 번들링",
+        chosen: "표준 Web App Manifest + 경량 커스텀 Service Worker (`sw.js`)",
+        rationale:
+          "Next.js 15 App Router와 Vercel 정적 배포 환경에서 플러그인 호환 이슈를 배제하면서도 네비게이션 Network-First 및 정적 에셋 Stale-While-Revalidate 캐싱을 명료하게 제어했습니다.",
+      },
+    ],
+    troubleshooting: [
+      {
+        problem:
+          "브라우저에서 `new Date('YYYY-MM-DD')`가 UTC 자정으로 파싱되어 한국 시간(KST, +09:00) 기준 D-day가 하루 어긋나거나 SSR/CSR 하이드레이션 불일치가 발생하는 문제",
+        solution:
+          "로컬 연·월·일 정수 기반 `parseDateKey` / `startOfLocalDay` 유틸리티로 타임존 오차를 원천 차단하고, 클라이언트 마운트 이후 스토리지를 하이드레이션하도록 분리했습니다.",
+      },
+      {
+        problem:
+          "기존 저장 데이터에 수량(`quantity`)·개봉 여부(`isOpened`)·장보기 목록 필드가 없는 상태로 v1.1 기능을 추가할 때 런타임 오류가 발생할 위험",
+        solution:
+          "LocalStorage 로드 및 JSON 백업 복원 경로에 스키마 정규화(`normalizeItem` / `normalizeShopping`) 계층을 도입해 이전 버전 데이터도 안전하게 마이그레이션되도록 처리했습니다.",
+      },
+    ],
+    roadmap: [
+      {
+        phase: "Next 01 · Cloud Sync",
+        title: "가족·룸메이트 공유 냉장고 (`SupabaseRepository`)",
+        detail:
+          "분리된 `FridgeRepository` 인터페이스에 Supabase 어댑터를 연결해 2인 이상 가구의 실시간 냉장고·장보기 동기화 지원",
+      },
+      {
+        phase: "Next 02 · AI Recipe",
+        title: "임박 재료 기반 AI 자취 메뉴 추천 (Gemini API)",
+        detail:
+          "D-3 이내 임박 재료를 자동 선별해 15분 내 조리 가능한 레시피와 부족한 재료 장보기 원클릭 연동 제공",
+      },
+      {
+        phase: "Next 03 · Vision OCR",
+        title: "마트 영수증 촬영 일괄 등록",
+        detail:
+          "장본 영수증 사진 한 장에서 구매 식재료와 예상 소비기한을 일괄 추출해 체크 후 한 번에 냉장고로 등록",
+      },
+    ],
+    techStack: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "PWA",
+      "Service Worker",
+      "RFC 5545 ICS",
+    ],
+    githubUrl: "https://github.com/Default-Plus/chan-fridge",
+    demoUrl: "https://chan-fridge.vercel.app/",
+  },
+  {
+    id: "04",
     slug: "cafe-de-receipt",
     title: "Café De Receipt",
     subtitle: "Interactive Web Audio Ambient Mixer & Receipt Printer",
@@ -348,7 +474,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://cafe-de-receipt.vercel.app/",
   },
   {
-    id: "04",
+    id: "05",
     slug: "archive-cat",
     title: "ARCHIVE_CAT",
     subtitle: "Hybrid RAG Knowledge Assistant & Persistent Vector Archive",
@@ -426,7 +552,7 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Default-Plus/archive-cat-rag",
   },
   {
-    id: "05",
+    id: "06",
     slug: "bowone-portfolio",
     title: "BOWONE Portfolio",
     subtitle: "Artist Portfolio Renewal, Data Schema & CI/CD Security Architecture",
@@ -492,7 +618,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://portfolio-bowone.vercel.app/",
   },
   {
-    id: "06",
+    id: "07",
     slug: "exam-hub",
     title: "Exam Hub",
     subtitle: "Structured Exam Quiz & Mistake Review Platform",
@@ -557,7 +683,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://exam-hub-gold.vercel.app/",
   },
   {
-    id: "07",
+    id: "08",
     slug: "nsmc-sentiment-lab",
     title: "NSMC Sentiment Lab",
     subtitle: "Pretrained BERT vs. From-Scratch Transformer Comparative Study",

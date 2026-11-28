@@ -94,6 +94,54 @@ function SignatureGraphic({ slug }: { slug: string }) {
         </div>
       );
 
+    case "chan-fridge":
+      return (
+        <div className="flex w-full max-w-[270px] flex-col gap-2.5 border border-white/10 bg-black/60 p-3.5 backdrop-blur-sm">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[9px] font-mono">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden rounded-[3px] border border-white/15 bg-[#070D19]">
+                <svg viewBox="0 0 512 512" className="h-3.5 w-3.5">
+                  <polygon points="260,104 476,36 476,476 260,408" fill="#38BDF8" fillOpacity="0.35" />
+                  <rect x="252" y="104" width="26" height="304" rx="13" fill="#7DD3FC" />
+                  <path d="M102 114 C102 96.5 116.5 82.8 133.9 85 L245 99.5 C256 100.9 264 110.2 264 121.3 V204 C264 210 259 214.8 253 214.4 L112 205.5 C106.4 205.1 102 200.5 102 194.8 V114 Z" fill="#E0F2FE" />
+                  <path d="M102 234 C102 228.3 106.4 223.7 112 223.4 L253 229.2 C259 229.5 264 234.4 264 240.4 V390.7 C264 401.8 256 411.1 245 412.5 L133.9 427 C116.5 429.2 102 415.5 102 398 V234 Z" fill="#FFFFFF" />
+                  <circle cx="344" cy="188" r="20" fill="#10B981" />
+                  <circle cx="344" cy="256" r="20" fill="#F59E0B" />
+                  <circle cx="344" cy="324" r="20" fill="#F43F5E" />
+                </svg>
+              </span>
+              <span className="font-bold text-white">찬</span>
+              <span className="text-[8px] text-gray-500">CHAN</span>
+            </div>
+            <span className="text-sky-300/90">Offline PWA</span>
+          </div>
+
+          <div className="border border-emerald-500/35 bg-emerald-500/[0.08] px-2.5 py-1.5 font-mono text-[9px]">
+            <div className="text-gray-200">&gt; 삼겹살 냉동 3팩 14일</div>
+            <div className="mt-1 flex items-center gap-1.5 text-[8px]">
+              <span className="bg-sky-500/20 px-1.5 py-0.5 text-sky-300">냉동</span>
+              <span className="bg-white/10 px-1.5 py-0.5 text-gray-300">3팩</span>
+              <span className="text-emerald-300">D-14</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 font-mono text-[8px]">
+            <div className="border border-rose-500/30 bg-rose-500/10 px-2 py-1">
+              <div className="text-gray-400">두부</div>
+              <div className="text-rose-300">D-1 ●</div>
+            </div>
+            <div className="border border-amber-500/30 bg-amber-500/10 px-2 py-1">
+              <div className="text-gray-400">우유</div>
+              <div className="text-amber-300">D-4 ●</div>
+            </div>
+            <div className="border border-emerald-500/30 bg-emerald-500/10 px-2 py-1">
+              <div className="text-gray-400">삼겹살</div>
+              <div className="text-emerald-300">D-14 ●</div>
+            </div>
+          </div>
+        </div>
+      );
+
     case "cafe-de-receipt":
       return (
         <div className="flex items-center gap-4">
