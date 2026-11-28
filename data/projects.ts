@@ -416,7 +416,7 @@ export const PROJECTS: Project[] = [
     ],
     highlights: [
       "Web Audio API 3트랙 독립 GainNode 그래프 구축 및 지수 감쇠(setTargetAtTime) 기반 무잡음 볼륨·프리셋 크로스페이드",
-      "Paper & Sunlight 에디토리얼 리디자인: 실시간 영수증 프리뷰, 하단 플로팅 사운드 독, 슬라이드오버 Archive 드로어(ALL/FOCUS/LETTER 필터)",
+      "Paper & Sunlight 에디토리얼 리디자인: 출력 대기 페이퍼 트레이, 하단 플로팅 사운드 독, 슬라이드오버 Archive 드로어(ALL/FOCUS/LETTER 필터)",
       "Focus Goal / Café Letter 독립 초안 보존, CSS clip-path 감열지 출력 모션 및 data-html2canvas-ignore 적용 고해상도 PNG 내보내기",
     ],
     architecture: [
@@ -430,7 +430,7 @@ export const PROJECTS: Project[] = [
         layer: "Workspace & Archive",
         title: "Dual Mode Composer & Slide-over Archive",
         detail:
-          "Focus Goal과 Café Letter 초안을 독립 관리하며, 실시간 영수증 프리뷰와 localStorage 기반 필터링 보관함 드로어 제공",
+          "Focus Goal과 Café Letter 초안을 독립 관리하며, 출력 대기 트레이와 localStorage 기반 필터링 보관함 드로어 제공",
       },
       {
         layer: "Visual Output",
@@ -449,10 +449,10 @@ export const PROJECTS: Project[] = [
       },
       {
         topic: "에디토리얼 UX 리디자인 (Paper & Sunlight)",
-        considered: "기존 다크 2단 카드 레이아웃과 출력 전 빈 영역 유지",
-        chosen: "실시간 프리뷰 페이퍼 트레이 + 하단 플로팅 오디오 독 + 슬라이드오버 Archive",
+        considered: "기존 다크 2단 카드 레이아웃과 사전 실시간 프리뷰 노출",
+        chosen: "출력 대기 페이퍼 트레이 + 하단 플로팅 오디오 독 + 슬라이드오버 Archive",
         rationale:
-          "초기 진입 시 비어 보이던 영수증 출력 영역을 실시간 프리뷰로 전환하고, 오디오 조작부와 보관함을 본문 작성 흐름에서 분리해 집중도와 감성 완성도를 높였습니다.",
+          "인쇄 버튼을 누르기 전에는 영수증을 숨겨 아날로그 프린터 특유의 출력 기대감을 살리고, 오디오 조작부와 보관함을 작성 흐름에서 분리해 몰입감을 높였습니다.",
       },
       {
         topic: "클라이언트 완결형 구조",
