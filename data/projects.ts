@@ -405,38 +405,38 @@ export const PROJECTS: Project[] = [
     accent: "blue",
     year: "2026",
     description:
-      "Web Audio API 노드 그래프 기반 멀티트랙 앰비언트 믹서 & 영수증 인터랙션 웹 애플리케이션",
+      "Web Audio API 멀티트랙 앰비언트 믹서와 에디토리얼 감열지 영수증 프린터를 결합한 클라이언트 완결형 집중 웹 앱",
     overview:
-      "카페의 백색소음과 영수증 출력 감성을 결합한 클라이언트 완결형 집중 웹 앱입니다. 외부 백엔드나 API 키 없이 브라우저의 Web Audio API만으로 정밀한 멀티트랙 오디오 믹싱을 수행하고, 집중 세션을 한 장의 영수증 이미지로 소장할 수 있는 인터랙션을 구현했습니다.",
-    role: "Solo Full-Stack & Audio Engineering",
+      "햇살 드는 카페의 백색소음과 영수증·편지 출력 감성을 결합한 클라이언트 완결형 집중 웹 앱입니다. 외부 백엔드나 API 키 없이 브라우저의 Web Audio API만으로 3트랙 앰비언트 믹싱과 분위기 프리셋 전환을 수행하고, 오늘의 집중 목표나 짧은 편지를 한 장의 감열지 PNG로 소장할 수 있습니다.",
+    role: "Solo Product Design, Frontend & Audio Engineering",
     metrics: [
       { label: "Architecture", value: "100% Client-Side" },
       { label: "Audio Engine", value: "Web Audio Node Graph" },
-      { label: "Export Output", value: "High-DPI PNG Receipt" },
+      { label: "Export Output", value: "2x High-DPI PNG" },
     ],
     highlights: [
-      "Web Audio API 노드 그래프 구축 및 지수 감쇠(setTargetAtTime)를 통한 볼륨 조작 시 팝핑 노이즈 제거",
-      "브라우저 Autoplay Policy 대응 및 AudioContext 생명주기(ctx.close) 관리로 메모리 누수 방지",
-      "CSS clip-path 물리 영수증 애니메이션 및 html2canvas 기반 고해상도 PNG 내보내기 구현",
+      "Web Audio API 3트랙 독립 GainNode 그래프 구축 및 지수 감쇠(setTargetAtTime) 기반 무잡음 볼륨·프리셋 크로스페이드",
+      "Paper & Sunlight 에디토리얼 리디자인: 실시간 영수증 프리뷰, 하단 플로팅 사운드 독, 슬라이드오버 Archive 드로어(ALL/FOCUS/LETTER 필터)",
+      "Focus Goal / Café Letter 독립 초안 보존, CSS clip-path 감열지 출력 모션 및 data-html2canvas-ignore 적용 고해상도 PNG 내보내기",
     ],
     architecture: [
       {
         layer: "Audio Graph",
-        title: "AudioContext → GainNode → Destination",
+        title: "MediaElementSource → GainNode → Destination",
         detail:
-          "트랙별 독립 `GainNode`와 마스터 볼륨 노드를 연결해 실시간 무지연 멀티트랙 믹싱 처리",
+          "빗소리·드립 커피·카페 소음 3트랙에 독립 GainNode를 연결하고 Atmosphere Presets 전환 시 setTargetAtTime으로 부드럽게 보간",
       },
       {
-        layer: "State & Session",
-        title: "Preset Mixer & Focus Timer",
+        layer: "Workspace & Archive",
+        title: "Dual Mode Composer & Slide-over Archive",
         detail:
-          "사용자 믹스 조합과 집중 시간·메모를 영수증 주문 항목 데이터로 실시간 직렬화",
+          "Focus Goal과 Café Letter 초안을 독립 관리하며, 실시간 영수증 프리뷰와 localStorage 기반 필터링 보관함 드로어 제공",
       },
       {
         layer: "Visual Output",
         title: "CSS Clip-Path Receipt & html2canvas",
         detail:
-          "톱니 절취선과 출력 모션을 CSS로 구현하고 DOM 노드를 고해상도 PNG 파일로 래스터라이징",
+          "프린터 슬롯에서 출력되는 감열지 모션을 CSS clip-path로 구현하고 삭제 UI를 제외한 영수증 노드만 2배수 PNG로 래스터라이징",
       },
     ],
     decisions: [
@@ -445,12 +445,19 @@ export const PROJECTS: Project[] = [
         considered: "HTML5 `<audio>` 요소의 단순 `volume` 속성 제어",
         chosen: "Web Audio API `AudioContext` + `GainNode` 그래프",
         rationale:
-          "모바일 브라우저 제약을 회피하고 `setTargetAtTime` 기반의 부드러운 볼륨 보간으로 아날로그 믹서 수준의 사운드 전환을 구현하기 위해 선택했습니다.",
+          "모바일 브라우저 제약을 회피하고 `setTargetAtTime` 기반의 부드러운 볼륨·프리셋 보간으로 아날로그 믹서 수준의 사운드 전환을 구현하기 위해 선택했습니다.",
+      },
+      {
+        topic: "에디토리얼 UX 리디자인 (Paper & Sunlight)",
+        considered: "기존 다크 2단 카드 레이아웃과 출력 전 빈 영역 유지",
+        chosen: "실시간 프리뷰 페이퍼 트레이 + 하단 플로팅 오디오 독 + 슬라이드오버 Archive",
+        rationale:
+          "초기 진입 시 비어 보이던 영수증 출력 영역을 실시간 프리뷰로 전환하고, 오디오 조작부와 보관함을 본문 작성 흐름에서 분리해 집중도와 감성 완성도를 높였습니다.",
       },
       {
         topic: "클라이언트 완결형 구조",
         considered: "서버 측 렌더링 및 세션 저장 API",
-        chosen: "Zero-Backend 정적 웹 아키텍처",
+        chosen: "Zero-Backend 정적 웹 아키텍처 + localStorage",
         rationale:
           "로그인 마찰 없이 접속 즉시 집중을 시작할 수 있는 사용성과 안정적인 정적 배포 효율을 우선했습니다.",
       },

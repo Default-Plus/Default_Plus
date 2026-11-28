@@ -145,34 +145,52 @@ function SignatureGraphic({ slug }: { slug: string }) {
     case "cafe-de-receipt":
       return (
         <div className="flex items-center gap-4">
-          <div className="flex items-end gap-1.5 border border-white/10 bg-black/55 px-3.5 py-3">
-            {[45, 78, 35, 90, 60, 50].map((height, idx) => (
-              <div key={idx} className="flex flex-col items-center gap-1">
-                <div className="relative h-12 w-1.5 overflow-hidden bg-white/10">
+          {/* 3-Track Ambience Mixer Dock Preview */}
+          <div className="w-28 space-y-2 rounded-lg border border-amber-200/20 bg-[#F1ECE2]/10 p-2.5 font-mono text-[8px] text-amber-100/80">
+            <div className="flex items-center justify-between border-b border-white/10 pb-1 text-[7px] text-amber-200/70">
+              <span>AMBIENCE</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+            </div>
+            {[
+              { label: "RAIN", width: "35%" },
+              { label: "DRIP", width: "55%" },
+              { label: "CAFE", width: "80%" },
+            ].map((track) => (
+              <div key={track.label} className="space-y-1">
+                <div className="flex justify-between text-[7px] text-gray-400">
+                  <span>{track.label}</span>
+                  <span>{track.width}</span>
+                </div>
+                <div className="h-1 w-full rounded-full bg-white/10">
                   <div
-                    className="absolute right-0 bottom-0 left-0 bg-blue-400/80"
-                    style={{ height: `${height}%` }}
+                    className="h-full rounded-full bg-amber-300/80"
+                    style={{ width: track.width }}
                   />
                 </div>
               </div>
             ))}
           </div>
-          <div className="w-28 border border-dashed border-white/20 bg-white/[0.04] p-3 font-mono text-[8px] text-gray-300">
-            <div className="border-b border-dashed border-white/15 pb-1 text-center text-blue-300">
-              CAFÉ RECEIPT
-            </div>
-            <div className="mt-1.5 space-y-1 text-gray-400">
-              <div className="flex justify-between">
-                <span>RAIN</span>
-                <span>0.65</span>
+
+          {/* Thermal Receipt Paper Preview */}
+          <div className="flex flex-col items-center">
+            <div className="h-1.5 w-28 rounded-full bg-zinc-900 border border-white/15" />
+            <div className="-mt-0.5 w-24 border-t-2 border-dashed border-zinc-400/60 bg-[#fbf9f5] px-2.5 py-2.5 font-mono text-[7px] text-zinc-800 shadow-lg">
+              <div className="border-b border-dashed border-zinc-400 pb-1 text-center font-bold tracking-wider text-zinc-900">
+                CAFÉ DE RECEIPT
               </div>
-              <div className="flex justify-between">
-                <span>JAZZ</span>
-                <span>0.40</span>
+              <div className="mt-1.5 space-y-1">
+                <div className="text-[6px] text-zinc-400">[ FOCUS ]</div>
+                <div className="h-1 w-full rounded bg-zinc-800/80" />
+                <div className="h-1 w-3/4 rounded bg-zinc-500/50" />
               </div>
-              <div className="flex justify-between">
-                <span>BREW</span>
-                <span>0.55</span>
+              <div className="mt-2 flex justify-center gap-[2px] border-t border-dashed border-zinc-300 pt-1.5 opacity-80">
+                {[2, 1, 3, 1, 2, 1, 3, 2, 1].map((w, idx) => (
+                  <span
+                    key={idx}
+                    className="h-3 bg-zinc-800"
+                    style={{ width: `${w}px` }}
+                  />
+                ))}
               </div>
             </div>
           </div>
