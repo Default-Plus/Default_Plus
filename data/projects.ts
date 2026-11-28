@@ -693,71 +693,111 @@ export const PROJECTS: Project[] = [
     id: "08",
     slug: "nsmc-sentiment-lab",
     title: "NSMC Sentiment Lab",
-    subtitle: "Pretrained BERT vs. From-Scratch Transformer Comparative Study",
+    subtitle: "Pretrained klue/bert-base vs. From-Scratch Transformer Comparative Study",
     category: "AI / NLP Research",
     filterCategory: "AI & Research",
     status: "In Progress",
     accent: "purple",
     year: "2026",
     description:
-      "한국어 영화 리뷰(NSMC) 감성 분석을 통한 파인튜닝 BERT와 커스텀 From-Scratch Transformer 비교 연구",
+      "한국어 영화 리뷰(NSMC 20만 건) 기반 klue/bert-base(90.30%)와 직접 구현 경량 트랜스포머(83.54%, 25.3배 경량) 비교 연구",
     overview:
-      "한국어 감성 분석 아키텍처 비교 연구 프로젝트입니다. 대규모 코퍼스로 사전학습된 BERT 파인튜닝 모델과 PyTorch로 바닥부터 직접 구현한 커스텀 Transformer 인코더를 동일 데이터셋(NSMC)에서 대조 실험하며, 정확도뿐만 아니라 학습 효율·추론 레이턴시·어텐션 패턴의 구조적 차이를 정량·정성적으로 분석합니다.",
-    role: "NLP Modeling, Transformer Implementation & Experiment Analysis",
+      "한국어 영화 리뷰 데이터셋(NSMC 20만 건)을 대상으로 사전학습 모델(`klue/bert-base`, 1.11억 파라미터) 미세 조정과 PyTorch로 바닥부터 직접 구현한 경량 트랜스포머(437만 파라미터, 25.3배 경량)를 대조 실험하는 NLP 비교 연구입니다. 시험 데이터 49,997건을 엄격히 격리한 검증 파이프라인(Train 119,996 / Val 29,999)에서 성능·학습 효율뿐만 아니라 문장 길이·대조 구문·오분류 확신도 패턴의 구조적 차이를 정량 분석하고 있습니다.",
+    role: "Team Lead, NLP Modeling & Custom Transformer Implementation",
     metrics: [
-      { label: "Dataset", value: "NSMC (200K Korean Reviews)" },
-      { label: "Models", value: "Fine-tuned BERT vs Custom" },
-      { label: "Evaluation", value: "Accuracy · F1 · Latency" },
+      { label: "Baseline A (110.6M)", value: "90.30% Val Acc" },
+      { label: "Custom B (4.37M)", value: "83.54% Val Acc" },
+      { label: "Efficiency", value: "25.3× Lighter · 7.3× Faster" },
     ],
     highlights: [
-      "PyTorch 기반 Multi-Head Self-Attention, Positional Encoding, Residual LayerNorm을 포함한 커스텀 Transformer 인코더 From-Scratch 구현",
-      "사전학습 BERT 파인튜닝 모델과의 동일 전처리·평가 프로토콜 설계로 정확도·F1·Epoch당 학습 시간·추론 지연 시간 정량 비교",
-      "한국어 부정 표현·반어적 리뷰에서의 Self-Attention 가중치 시각화 및 오분류 에러 케이스 심층 분석",
+      "PyTorch로 Scaled Dot-Product/Multi-Head Attention, Learnable Positional Embedding, 2층 인코더 및 Masked Mean Pooling 분류기를 바닥부터 직접 구현해 5에폭(2분 57초) 만에 검증 정확도 83.54%(Macro-F1 0.8354) 달성",
+      "`klue/bert-base` 전체 미세 조정 기준선(3에폭, 21분 34초, 검증 정확도 90.30% · Macro-F1 0.9030) 및 0번 기준(최빈 클래스 50.12% · Macro-F1 0.3338)과 동일 분할·토크나이저 환경에서 공정 비교",
+      "검증 29,999건 길이 구간·구문별 오류 진단을 통해 긴 문장(33~64토큰)에서의 A−B 격차 확대(+5.77%p → +7.89%p), 대조 구문 취약 사례(A 정답·B 오답 3,087건) 및 BERT 후반 에폭 과신 패턴을 실측 규명",
     ],
     architecture: [
       {
         layer: "Data Pipeline",
-        title: "NSMC Preprocessing & Tokenization",
+        title: "NSMC Cleaning, Stratified Split & Test Isolation",
         detail:
-          "결측/노이즈 정제, 서브워드 토크나이징 및 패딩 마스크 생성으로 두 모델 간 공정한 평가 기준 확립",
+          "결측·공백 정제(학습 149,995건), `SEED=42` 8:2 계층 분할, 시험 49,997건 메모리 격리 및 `klue/bert-base` 서브워드 일괄 텐서 토큰화(`MAX_LEN=64`)",
       },
       {
         layer: "Track A (Baseline)",
-        title: "Pretrained Korean BERT Fine-tuning",
+        title: "klue/bert-base Fine-Tuning (110.6M)",
         detail:
-          "Hugging Face `AutoModelForSequenceClassification` 기반 Mixed Precision(`bf16`/`fp16`) 학습",
+          "`AutoModelForSequenceClassification` `[CLS]` 헤드 전체 미세 조정 (`LR=2e-5`, Linear Warmup 10%, `AMP FP16`, 에폭별 Google Drive 체크포인트 복원)",
       },
       {
         layer: "Track B (Custom)",
-        title: "From-Scratch PyTorch Transformer",
+        title: "From-Scratch PyTorch Transformer (4.37M)",
         detail:
-          "임베딩·Multi-Head Attention·FFN 블록을 직접 구현해 하이퍼파라미터와 파라미터 효율성 탐색",
+          "Token + Learnable Positional Embedding → 2층 4헤드 인코더(`d_model=128`, `d_ff=256`, GELU) → 패딩 제외 Masked Mean Pooling → Linear 분류기",
       },
       {
-        layer: "Evaluation",
-        title: "Metrics, Latency & Attention Analysis",
+        layer: "Diagnostics",
+        title: "Learning Curves & Subgroup Error Analysis",
         detail:
-          "Accuracy/F1, 추론 속도(ms/sample), 어텐션 히트맵 비교 리포트 도출",
+          "실험 번호(`E00~E02`) 자동 집계 표, 학습 곡선 시각화, 토큰 길이 구간별 정확도 및 불일치·공통 오답(1,851건) 정량 진단",
       },
     ],
     decisions: [
       {
-        topic: "학습 정밀도 및 실험 반복 속도",
-        considered: "기본 FP32 단정밀도 학습",
-        chosen: "Mixed Precision (`bf16`/`fp16`) + 통일된 평가 파이프라인",
+        topic: "토크나이저 통제 및 평가 공정성",
+        considered: "모델별 상이한 토크나이저 선적용",
+        chosen: "기준선 A·팀 모델 B 동일 서브워드 토크나이저(32k) 고정 후 후속 Ablation 분리",
         rationale:
-          "메모리 효율을 높여 대조 실험 반복 속도를 개선하고, 다양한 시퀀스 길이·레이어 깊이 조합을 일관된 기준으로 검증하기 위해 채택했습니다.",
+          "중간 비교(`E01` vs `E02`)에서 입력 표현 변수를 통제해야 사전학습 유무와 인코더 깊이(12층 vs 2층)의 순수한 차이를 검증할 수 있으며, 파라미터의 93.7%(410만 개)가 임베딩에 집중된 구조를 확인해 음절 단위 비교 실험(`E03`)의 근거를 확보했습니다.",
+      },
+      {
+        topic: "문장 표현 풀링 및 혼합 정밀도 학습",
+        considered: "단순 평균 풀링 + FP32 단정밀도 학습",
+        chosen: "Masked Mean Pooling + `torch.amp.autocast(FP16)` + 체크포인트 자동 복원",
+        rationale:
+          "사전학습 없는 2층 모델에서 패딩 토큰 희석을 막기 위해 `attention_mask` 기반 마스킹 평균 풀링을 적용했고, Colab 무료 T4의 30분 제한 안에서 전체 파이프라인을 26분 19초 만에 안정적으로 완주했습니다.",
       },
     ],
     troubleshooting: [
       {
         problem:
-          "사전학습 가중치가 없는 From-Scratch Transformer에서 초기 학습 불안정 및 빠른 과적합(Overfitting) 발생",
+          "Colab T4에서 `torch.amp.autocast(FP16)` 혼합 정밀도를 적용할 때 어텐션 패딩 마스크 값으로 흔히 쓰는 `-1e9`를 대입하면 FP16 표현 범위(±65,504)를 초과해 `NaN`/오버플로우가 발생할 위험",
         solution:
-          "Linear Warmup + Cosine Decay 스케줄러, Attention Dropout, Label Smoothing을 조합해 학습 곡선을 안정화하고 일반화 성능을 개선했습니다.",
+          "`scaled_dot_product_attention` 내부 마스킹에 `torch.finfo(scores.dtype).min`을 적용해 FP16/FP32 어떤 정밀도에서도 안전하게 패딩 어텐션을 0으로 차단하도록 구현했습니다.",
+      },
+      {
+        problem:
+          "초기 가설과 달리 팀 모델 B는 5에폭까지 Val Loss(`0.4321→0.3707`)가 지속 하락해 과적합보다 대조 구문·장문 문맥 표현력 한계가 드러났고, 반대로 기준선 A(BERT)는 1→3에폭 Val Loss(`0.2455→0.2734`)가 상승하며 오분류에서도 신뢰도 `0.95~0.99`로 과신하는 현상 발견",
+        solution:
+          "길이 구간별·부정/대조 구문별·불일치/공통 오답(3,087건 / 1,851건) 자동 진단 파이프라인을 구축해 원인을 실측으로 분리하고, 음절 토크나이저·인코더 층 수·데이터 규모 축소 비교 실험으로 후속 검증 계획을 구체화했습니다.",
       },
     ],
-    techStack: ["Python", "PyTorch", "Hugging Face", "BERT", "Transformer", "NLP"],
+    roadmap: [
+      {
+        phase: "Next 01 · Tokenization (E03)",
+        title: "서브워드(32k) vs 음절 단위 토크나이저 비교",
+        detail:
+          "파라미터의 93.7%를 차지하는 서브워드 임베딩 희소성이 팀 모델 B 성능에 미치는 영향을 음절 단위 모델과 정량 비교",
+      },
+      {
+        phase: "Next 02 · Depth & Scale (E04~E09)",
+        title: "인코더 깊이(1·2·4층) 및 데이터 규모(5K·20K·120K) Ablation",
+        detail:
+          "층 수 증가에 따른 대조·장문 정확도 변화와 데이터 축소 시 사전학습 유무(A vs B)별 성능 하락 폭 측정",
+      },
+      {
+        phase: "Next 03 · Interpretability & Test",
+        title: "어텐션 가중치 시각화 및 격리 Test(49,997건) 최종 평가",
+        detail:
+          "대조·반어 문장의 멀티 헤드 어텐션 히트맵 분석을 완료하고, 격리된 시험 데이터에 대한 최종 1회 평가 결과로 리포트 마무리",
+      },
+    ],
+    techStack: [
+      "Python",
+      "PyTorch",
+      "Hugging Face",
+      "klue/bert-base",
+      "Transformer",
+      "FP16 AMP",
+    ],
   },
 ];
 

@@ -269,9 +269,9 @@ function SignatureGraphic({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="space-y-1 font-mono text-[9px]">
-            <div className="text-purple-300">BERT vs Scratch</div>
-            <div className="text-gray-400">NSMC 200K</div>
-            <div className="text-emerald-400">Attention Map</div>
+            <div className="text-purple-300">BERT 90.3%</div>
+            <div className="text-gray-300">Scratch 83.5%</div>
+            <div className="text-emerald-400">25.3× Lighter</div>
           </div>
         </div>
       );
