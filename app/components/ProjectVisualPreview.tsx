@@ -76,7 +76,7 @@ function SignatureGraphic({ slug }: { slug: string }) {
               </span>
               <span className="font-bold text-white">PenBridge</span>
             </div>
-            <span className="text-sky-300">● USB · 120fps</span>
+            <span className="text-sky-300">● USB/Web · 120fps</span>
           </div>
 
           <div className="flex items-center justify-between gap-1.5 border border-blue-500/30 bg-blue-500/[0.08] px-2.5 py-2 font-mono text-[8px]">
@@ -91,7 +91,7 @@ function SignatureGraphic({ slug }: { slug: string }) {
             </div>
             <span className="text-sky-400">⇄</span>
             <div className="text-center">
-              <div className="text-emerald-300">S Pen</div>
+              <div className="text-emerald-300">Stylus</div>
               <div className="text-[7px] text-gray-400">Win Ink</div>
             </div>
           </div>
@@ -104,12 +104,12 @@ function SignatureGraphic({ slug }: { slug: string }) {
               </div>
             </div>
             <div className="border border-white/10 bg-white/[0.03] px-2 py-1">
-              <div className="text-gray-500">Display</div>
-              <div className="text-sky-300">M1/2 ⇄</div>
+              <div className="text-gray-500">Clients</div>
+              <div className="text-sky-300">Tab · iPad</div>
             </div>
             <div className="border border-white/10 bg-white/[0.03] px-2 py-1">
               <div className="text-gray-500">Binary</div>
-              <div className="text-emerald-400">1.33 MB</div>
+              <div className="text-emerald-400">1.47 MB</div>
             </div>
           </div>
         </div>

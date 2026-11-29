@@ -37,8 +37,8 @@ Next.js 16 (App Router / Turbopack) + React Three Fiber 기반으로 제작된 �
 
 ### 4. PenBridge (120Hz Low-Latency Secondary Display & Windows Ink Stylus Bridge)
 - **Repository**: [Default-Plus/PenBridge](https://github.com/Default-Plus/PenBridge)
-- **Releases**: [Windows `PenBridge.exe` & Android `.apk`](https://github.com/Default-Plus/PenBridge/releases)
-- **Stack**: Rust, Win32 / DXGI, NVIDIA NVENC, Windows Ink, Kotlin, Android MediaCodec, TCP / UDP
+- **Releases**: [Windows `PenBridge.exe` & Android `.apk` (+ Zero-Install iPad Safari PWA)](https://github.com/Default-Plus/PenBridge/releases)
+- **Stack**: Rust, Win32 / DXGI, NVIDIA NVENC, Windows Ink, Kotlin, WebCodecs / MSE fMP4, WebSocket
 
 ### 5. Café De Receipt (Interactive Web Audio Mixer)
 - **Repository**: [Default-Plus/Cafe_De_Receipt](https://github.com/Default-Plus/Cafe_De_Receipt)

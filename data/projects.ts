@@ -405,44 +405,44 @@ export const PROJECTS: Project[] = [
     accent: "blue",
     year: "2026",
     description:
-      "Galaxy Tab S Pen 태블릿을 USB-C·로컬 LAN 120Hz 액정 타블렛 및 확장 서브모니터로 전환하는 네이티브 브리지 (Rust · Kotlin)",
+      "iPad(Apple Pencil 무설치 Safari PWA)와 Galaxy Tab(S Pen)을 120Hz 저지연 확장 서브모니터 및 Windows Ink 액정 타블렛으로 전환하는 네이티브 브리지 (Rust · Kotlin · WebCodecs)",
     overview:
-      "유료 서드파티 앱이나 커스텀 커널 드라이버 설치 없이 Galaxy Tab S12+와 Windows 워크스테이션을 연결해 120Hz 액정 타블렛으로 활용하기 위해 설계한 크로스플랫폼 네이티브 프로젝트입니다. Rust 기반 호스트에서 DXGI Desktop Duplication과 D3D11 VideoProcessor, NVIDIA NVENC 하드웨어 H.264 인코더를 VRAM 내 Zero-Copy로 직결하고, Kotlin 안드로이드 클라이언트의 MediaCodec 저지연 디코딩 및 S Pen 필압·틸트·제스처 입력을 커스텀 32바이트 바이너리 프로토콜로 양방향 동기화했습니다.",
-    role: "Solo Systems Architecture, Brand Identity & Native Engineering (Rust · Kotlin)",
+      "유료 서드파티 앱이나 커스텀 커널 드라이버 설치 없이 Galaxy Tab과 iPad를 Windows PC/노트북에 연결해 120Hz 액정 타블렛으로 활용하기 위해 설계한 크로스플랫폼 프로젝트입니다. 순수 Rust 호스트에서 DXGI Desktop Duplication·D3D11 VideoProcessor·하드웨어 H.264 MFT(NVENC/QuickSync/AMF + CPU SW 폴백)를 직결하고, 안드로이드 네이티브 클라이언트(MediaCodec)와 앱 설치가 전혀 필요 없는 내장 QR·Safari PWA(WebCodecs / ManagedMediaSource fMP4) 클라이언트를 단일 1.47 MB 트레이 바이너리에 통합했습니다.",
+    role: "Solo Systems Architecture, Brand Identity & Cross-Platform Engineering (Rust · Kotlin · Web)",
     metrics: [
       { label: "Video Pipeline", value: "DXGI 0-Copy · 120Hz NVENC" },
-      { label: "Host Binary", value: "1.33 MB Pure Rust Tray" },
-      { label: "Auto-Connect", value: "ADB · USB Tether · LAN" },
+      { label: "Host Binary", value: "1.47 MB Pure Rust Tray" },
+      { label: "Clients", value: "Android APK · iPad Safari PWA" },
     ],
     highlights: [
-      "DXGI Desktop Duplication → D3D11VideoProcessor(BGRA→NV12) → Media Foundation Hardware H.264 MFT(RTX 4070 Ti SUPER NVENC) GPU Zero-Copy 120fps 스트리밍 파이프라인 및 하이브리드 iGPU/dGPU 어댑터 자동 매칭 구현",
-      "32바이트 고정 Little-Endian 바이너리 프로토콜과 Win32 `CreateSyntheticPointerDevice(PT_PEN)` 상태 머신으로 필압(감마 커브 조절)·틸트·호버·지우개 및 두/세 손가락 탭 실행취소(`Ctrl+Z`/`Ctrl+Y`) 단축키 주입 구현",
-      "USB ADB · USB 테더링(`rndis`/`ncm`, 디버깅 불필요) · Wi-Fi LAN 3단계 UDP 자동 탐색(`HostResolver`)과 콘솔 없는 1.33 MB 순수 Rust 트레이 앱(`PenBridge.exe`), 서명된 Release APK, E-4 모노크롬 플래티넘 SVG 브랜드 아이덴티티 패키징",
+      "DXGI Desktop Duplication → D3D11VideoProcessor(BGRA→NV12) → Media Foundation H.264 MFT(NVIDIA/Intel/AMD 자동 매칭 + NV12 Staging SW 폴백) GPU Zero-Copy 120fps 파이프라인 구축",
+      "32바이트 고정 Little-Endian 프로토콜과 Win32 `CreateSyntheticPointerDevice(PT_PEN)`으로 S Pen·Apple Pencil 필압(감마 커브)·틸트·호버·지우개 및 2/3손가락 탭 실행취소(`Ctrl+Z`/`Ctrl+Y`) 주입 구현",
+      "외부 크레이트 없는 순수 Rust HTTP/RFC 6455 WebSocket 브리지(`:7881`)와 내장 SVG QR 페이지로 iPad Safari 무설치 PWA(`WebCodecs` + HTTP LAN `ManagedMediaSource` fMP4) 지원 및 Android 3단계 자동 탐색(ADB·USB 테더링·LAN) 통합",
     ],
     architecture: [
       {
         layer: "GPU Capture & Encode",
-        title: "DXGI Desktop Duplication → D3D11VideoProcessor → NVENC MFT",
+        title: "DXGI Desktop Duplication → D3D11VideoProcessor → HW/SW H.264 MFT",
         detail:
-          "가상 데스크톱 프레임을 CPU 복사 없이 VRAM에서 `NV12` 링 버퍼로 변환한 뒤 저지연 CBR(`AVLowLatencyMode`) H.264 Annex-B 비트스트림으로 TCP `:7879` 송출",
+          "데스크톱 프레임을 VRAM에서 `NV12` 링 버퍼로 변환해 B-프레임 없는 저지연 CBR(`AVLowLatencyMode`) H.264 스트림으로 TCP `:7879` 송출 (비지원 노트북은 Staging SW MFT 자동 폴백)",
       },
       {
         layer: "Stylus & Shortcuts",
         title: "32-Byte Binary Framing → Windows Ink (PT_PEN) & SendInput",
         detail:
-          "Android `MotionEvent.historySize` 전수 추출 샘플을 `TCP_NODELAY` `:7878`로 수신해 가상 데스크톱 원점(`SM_XVIRTUALSCREEN`) 보정 후 Windows Ink 필압·틸트·단축키로 주입",
+          "Android `MotionEvent.historySize` 및 브라우저 `PointerEvent.getCoalescedEvents()` 샘플을 수신해 가상 데스크톱 원점(`SM_XVIRTUALSCREEN`) 보정 후 Windows Ink 필압·틸트·단축키로 주입",
       },
       {
-        layer: "3-Tier Discovery",
-        title: "ADB Watchdog + UDP :7880 Responder → Multi-Interface Resolver",
+        layer: "Zero-Config Discovery & Web Bridge",
+        title: "ADB / UDP :7880 Resolver + Pure Rust HTTP/WebSocket (:7881) & QR",
         detail:
-          "루프백(`adb reverse`) → USB 테더링 서브넷 브로드캐스트 → Wi-Fi LAN 순으로 0.1초 내 PC 호스트를 자동 탐색해 별도 IP 입력 없이 유선/무선 자동 연결",
+          "Android는 ADB → USB 테더링 → Wi-Fi LAN 3단계 자동 탐색, iPad·브라우저는 트레이 QR 스캔(Wi-Fi / Windows 5GHz 모바일 핫스팟 / Tailscale)으로 앱 설치 없이 즉시 연결",
       },
       {
-        layer: "Client & Packaging",
-        title: "MediaCodec SurfaceView + 1.33 MB Win32 Tray App",
+        layer: "Clients & Packaging",
+        title: "Kotlin MediaCodec · iPad Safari PWA · 1.47 MB Win32 Tray App",
         detail:
-          "하드웨어 디코더(`KEY_LOW_LATENCY`) 출력 영역(`videoBounds`)에 S Pen 좌표를 1:1 매핑하고, 콘솔 없는 Windows 트레이 앱(`.exe`)과 서명된 Release `.apk`로 배포",
+          "안드로이드 네이티브 `SurfaceView`, 브라우저 2단계 디코더(`WebCodecs` / 배칭 fMP4 MSE), 콘솔 없는 Windows 트레이 앱(`.exe`)을 단일 저장소로 패키징",
       },
     ],
     decisions: [
@@ -456,16 +456,16 @@ export const PROJECTS: Project[] = [
       {
         topic: "호스트 런타임 및 UI 아키텍처",
         considered: "C#(.NET) 또는 Tauri/Electron 웹뷰 기반 데스크톱 호스트",
-        chosen: "GC 없는 순수 Rust(`windows-rs`) 코어 + Win32 시스템 트레이(`PenBridge.exe`)",
+        chosen: "GC 없는 순수 Rust(`windows-rs`) 코어 + 내장 HTTP/WebSocket + Win32 트레이(`PenBridge.exe`)",
         rationale:
-          "120Hz 화면 캡처와 240Hz+ 펜 입력 파이프라인에서는 가비지 컬렉션 스터터를 원천 차단하는 것이 핵심입니다. Rust 단일 워크스페이스(`host-core`/`host-tray`/`host-cli`)로 1.33 MB 초경량 상주 바이너리와 제로 지터 성능을 동시에 달성했습니다.",
+          "120Hz 화면 캡처와 240Hz+ 펜 입력 파이프라인에서는 가비지 컬렉션 스터터를 원천 차단하는 것이 핵심입니다. 외부 런타임이나 추가 크레이트 없이 단일 1.47 MB 바이너리에 트레이·인코더·웹 브리지를 모두 내장했습니다.",
       },
       {
-        topic: "USB 디버깅 의존성 제거 전략",
-        considered: "ADB 포트 포워딩 단독 유지 또는 WinUSB/AOA 커스텀 드라이버 바인딩",
-        chosen: "ADB + USB 테더링(RNDIS/NCM) + Wi-Fi LAN 3단계 UDP 자동 탐색 하이브리드",
+        topic: "iPadOS 지원 전략 (사이드로딩 vs 무설치 웹)",
+        considered: "Swift `.ipa` + Windows `usbmuxd` + Sideloadly/AltStore 7일 재서명 배포",
+        chosen: "호스트 내장 HTTP/WebSocket 브리지 + QR 스캔 Safari PWA (`WebCodecs` / `ManagedMediaSource` fMP4)",
         rationale:
-          "WinUSB/AOA는 기존 삼성 MTP 파일 전송과 충돌할 수 있는 반면, USB 테더링 인터페이스 우선 탐색을 추가하면 드라이버 설치나 USB 디버깅 없이도 C-to-C 1Gbps+ 유선 속도와 무선 LAN 폴백을 한 번에 지원할 수 있습니다.",
+          "비개발자 iPad 사용자에게 iTunes 드라이버·Apple ID 사이드로딩·개발자 모드 재부팅·7일 갱신을 요구하면 진입 장벽이 지나치게 높아집니다. QR 스캔 한 번으로 Safari에서 Apple Pencil 필압과 하드웨어 H.264 디코딩이 바로 동작하도록 설계했습니다.",
       },
     ],
     troubleshooting: [
@@ -473,13 +473,19 @@ export const PROJECTS: Project[] = [
         problem:
           "Ryzen 7800X3D(내장 Radeon iGPU) + RTX 4070 Ti SUPER 듀얼 GPU 환경에서 `MFTEnumEx` 첫 번째 하드웨어 인코더(`AMDh264Encoder`)가 NVIDIA `ID3D11Device` 바인딩을 `E_FAIL (0x80004005)`로 거부하고, 백그라운드 세션에서 DXGI `DuplicateOutput`이 `E_ACCESSDENIED`를 반환하는 문제",
         solution:
-          "캡처 스레드 시작 시 `OpenInputDesktop`/`SetThreadDesktop`으로 활성 입력 데스크톱에 연결(GDI→NVENC 자동 폴백 포함)하고, 모든 하드웨어 H.264 MFT 후보를 순회하며 현재 D3D11 어댑터와 일치하는 `NVIDIA H.264 Encoder MFT`를 자동 선택하도록 개선했습니다.",
+          "캡처 스레드 시작 시 `OpenInputDesktop`/`SetThreadDesktop`으로 활성 입력 데스크톱에 연결(GDI→NVENC 자동 폴백 포함)하고, 모든 하드웨어 H.264 MFT 후보를 순회하며 일치하는 어댑터를 자동 선택(미지원 노트북은 NV12 Staging SW MFT 폴백)하도록 개선했습니다.",
       },
       {
         problem:
           "주 모니터(`0..2560`) 왼쪽에 보조 모니터(`-2560..0`)가 배치된 듀얼 QHD 환경에서 `InjectSyntheticPointerInput` 좌표가 모니터 간 뒤바뀌고 음수 좌표가 우측 끝으로 클램핑되는 현상",
         solution:
           "`PER_MONITOR_AWARE_V2` DPI 인식을 활성화하고, `InjectSyntheticPointerInput`이 요구하는 0-기반 가상 데스크톱 원점(`x - SM_XVIRTUALSCREEN`, `y - SM_YVIRTUALSCREEN`)으로 좌표를 변환해 듀얼 모니터 실시간 전환(`M1/2 ⇄`) 시 픽셀 오차 없이 1:1 매칭되도록 해결했습니다.",
+      },
+      {
+        problem:
+          "일반 HTTP LAN 환경에서 `WebCodecs`가 비활성화되어 폴백된 브라우저 MSE fMP4 플레이어가 120fps 개별 `appendBuffer` 호출 중 P-프레임 드랍, 잦은 `currentTime` 강제 시크 플러시, 500ms 정지 하트비트 간격으로 인해 화면이 뚝뚝 끊기는 현상",
+        solution:
+          "대기 중인 fMP4 세그먼트를 1회 `appendBuffer`로 일괄 배칭해 P-프레임 드랍을 차단하고, 강제 시크 대신 `playbackRate`(1.08x~1.25x) 추격·50ms 프레임 간격 캡핑·B-프레임 0 설정을 적용해 모바일 브라우저에서도 매끄러운 실시간 스트리밍을 확보했습니다.",
       },
       {
         problem:
@@ -499,13 +505,13 @@ export const PROJECTS: Project[] = [
         phase: "Next 02 · Gestures & Stylus",
         title: "멀티터치 핀치 줌·캔버스 회전 및 사이드 버튼 커스터마이징",
         detail:
-          "두 손가락 핀치 줌·팬 제스처와 S Pen 배럴 버튼의 앱별 단축키(스포이드·지우개·우클릭) 매핑 설정 추가",
+          "두 손가락 핀치 줌·팬 제스처와 S Pen·Apple Pencil 사이드 버튼의 앱별 단축키(스포이드·지우개·우클릭) 매핑 설정 추가",
       },
       {
-        phase: "Next 03 · Codec & Color",
-        title: "HEVC(H.265) 10-bit 및 Wi-Fi 동적 비트레이트 제어",
+        phase: "Next 03 · Codec & Transport",
+        title: "HEVC(H.265) 10-bit 및 Wi-Fi 적응형 비트레이트 제어",
         detail:
-          "무선 LAN 대역폭 변화에 따른 적응형 비트레이트 튜닝과 색 재현력 강화를 위한 HEVC 4:4:4 / 10-bit 프로파일 확장",
+          "무선 LAN·핫스팟 대역폭 변화에 따른 동적 비트레이트 튜닝과 색 재현력 강화를 위한 HEVC 4:4:4 / 10-bit 프로파일 확장",
       },
     ],
     techStack: [
@@ -514,8 +520,8 @@ export const PROJECTS: Project[] = [
       "NVIDIA NVENC",
       "Windows Ink",
       "Kotlin",
-      "Android MediaCodec",
-      "TCP / UDP",
+      "WebCodecs / MSE",
+      "WebSocket",
     ],
     githubUrl: "https://github.com/Default-Plus/PenBridge",
     releaseUrl: "https://github.com/Default-Plus/PenBridge/releases",
