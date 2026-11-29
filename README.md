@@ -30,25 +30,35 @@ Next.js 16 (App Router / Turbopack) + React Three Fiber 기반으로 제작된 �
 - **Live Demo**: [sem-ledger.vercel.app](https://sem-ledger.vercel.app/)
 - **Stack**: Next.js 15, TypeScript, Tailwind CSS, Dexie.js (IndexedDB), PWA
 
-### 3. Café De Receipt (Interactive Web Audio Mixer)
+### 3. 찬 / Chan (One-Line Natural-Language Fridge & Shopping Loop PWA)
+- **Repository**: [Default-Plus/chan-fridge](https://github.com/Default-Plus/chan-fridge)
+- **Live Demo**: [chan-fridge.vercel.app](https://chan-fridge.vercel.app/)
+- **Stack**: Next.js 15, TypeScript, Tailwind CSS, PWA, Service Worker, RFC 5545 ICS
+
+### 4. PenBridge (120Hz Low-Latency Secondary Display & Windows Ink Stylus Bridge)
+- **Repository**: [Default-Plus/PenBridge](https://github.com/Default-Plus/PenBridge)
+- **Releases**: [Windows `PenBridge.exe` & Android `.apk`](https://github.com/Default-Plus/PenBridge/releases)
+- **Stack**: Rust, Win32 / DXGI, NVIDIA NVENC, Windows Ink, Kotlin, Android MediaCodec, TCP / UDP
+
+### 5. Café De Receipt (Interactive Web Audio Mixer)
 - **Repository**: [Default-Plus/Cafe_De_Receipt](https://github.com/Default-Plus/Cafe_De_Receipt)
 - **Live Demo**: [cafe-de-receipt.vercel.app](https://cafe-de-receipt.vercel.app/)
 - **Stack**: Next.js 14, TypeScript, Web Audio API, Tailwind CSS, html2canvas
 
-### 4. ARCHIVE_CAT (Hybrid RAG Knowledge Assistant)
+### 6. ARCHIVE_CAT (Hybrid RAG Knowledge Assistant)
 - **Repository**: [Default-Plus/archive-cat-rag](https://github.com/Default-Plus/archive-cat-rag)
 - **Stack**: Python, ChromaDB (Persistent), Sentence-Transformers, Gemini API, Discord.py
 
-### 5. BOWONE Portfolio & CMS Architecture (Collaboration)
+### 7. BOWONE Portfolio & CMS Architecture (Collaboration)
 - **Live Demo**: [portfolio-bowone.vercel.app](https://portfolio-bowone.vercel.app/)
 - **Role**: Initial Architecture, Data Migration, CI/CD & Security Review (UI/UX & CMS by BOWONE)
 - **Stack**: Next.js, TypeScript, Tailwind CSS, Vercel, CI/CD
 
-### 6. Exam Hub (Structured Exam Quiz & Review Platform)
+### 8. Exam Hub (Structured Exam Quiz & Review Platform)
 - **Live Demo**: [exam-hub-gold.vercel.app](https://exam-hub-gold.vercel.app/)
 - **Stack**: Next.js, TypeScript, Tailwind CSS, Vercel
 
-### 7. NSMC Sentiment Lab (In Progress — NLP Comparative Study)
+### 9. NSMC Sentiment Lab (In Progress — NLP Comparative Study)
 - **Topic**: Pretrained Fine-tuned BERT vs. From-Scratch Custom Transformer on NSMC
 - **Stack**: Python, PyTorch, Hugging Face Transformers, NLP
 

@@ -50,6 +50,71 @@ function SignatureGraphic({ slug }: { slug: string }) {
         </div>
       );
 
+    case "penbridge":
+      return (
+        <div className="flex w-full max-w-[276px] flex-col gap-2.5 border border-white/10 bg-black/65 p-3.5 backdrop-blur-sm">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[9px] font-mono">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex h-4 w-4 items-center justify-center overflow-hidden rounded-[4px] border border-white/15 bg-[#0B0D12]">
+                <svg viewBox="0 0 1024 1024" className="h-3.5 w-3.5">
+                  <path
+                    d="M 484 362 C 536 318, 606 332, 658 412 C 712 496, 774 584, 868 606 C 772 622, 692 574, 628 486 C 580 420, 536 394, 488 414 Z"
+                    fill="#64748B"
+                  />
+                  <path
+                    d="M 156 664 C 272 652, 344 548, 404 446 C 456 358, 514 316, 580 332 C 612 340, 640 364, 662 400 C 626 368, 578 360, 532 406 C 472 466, 412 586, 306 644 C 254 672, 204 674, 156 664 Z"
+                    fill="#F8FAFC"
+                  />
+                  <path
+                    d="M 196 668 C 242 672, 286 658, 326 632 C 424 570, 478 462, 534 404 C 572 366, 614 364, 648 386"
+                    fill="none"
+                    stroke="#38BDF8"
+                    strokeWidth="26"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className="font-bold text-white">PenBridge</span>
+            </div>
+            <span className="text-sky-300">● USB · 120fps</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-1.5 border border-blue-500/30 bg-blue-500/[0.08] px-2.5 py-2 font-mono text-[8px]">
+            <div className="text-center">
+              <div className="text-white">DXGI</div>
+              <div className="text-[7px] text-gray-400">0-Copy</div>
+            </div>
+            <span className="text-sky-400">→</span>
+            <div className="text-center">
+              <div className="text-sky-300">NVENC</div>
+              <div className="text-[7px] text-gray-400">H.264</div>
+            </div>
+            <span className="text-sky-400">⇄</span>
+            <div className="text-center">
+              <div className="text-emerald-300">S Pen</div>
+              <div className="text-[7px] text-gray-400">Win Ink</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5 font-mono text-[8px]">
+            <div className="border border-white/10 bg-white/[0.03] px-2 py-1">
+              <div className="text-gray-500">Pressure</div>
+              <div className="mt-1 h-1 w-full bg-white/10">
+                <div className="h-full w-4/5 bg-sky-400" />
+              </div>
+            </div>
+            <div className="border border-white/10 bg-white/[0.03] px-2 py-1">
+              <div className="text-gray-500">Display</div>
+              <div className="text-sky-300">M1/2 ⇄</div>
+            </div>
+            <div className="border border-white/10 bg-white/[0.03] px-2 py-1">
+              <div className="text-gray-500">Binary</div>
+              <div className="text-emerald-400">1.33 MB</div>
+            </div>
+          </div>
+        </div>
+      );
+
     case "sem-ledger":
       return (
         <div className="flex w-full max-w-[270px] flex-col gap-2.5 border border-white/10 bg-black/60 p-3.5 backdrop-blur-sm">

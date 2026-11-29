@@ -82,9 +82,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: "Cross-Platform & Infra",
-    subtitle: "단일 코드베이스 멀티 플랫폼 배포 및 CI/CD",
+    category: "Cross-Platform, Systems & Infra",
+    subtitle: "네이티브 시스템·단일 코드베이스 멀티 플랫폼 배포 및 CI/CD",
     items: [
+      "Rust (Win32 / DXGI / NVENC)",
+      "Kotlin (Android MediaCodec)",
       "Electron",
       "Capacitor (Android / iOS)",
       "Google Drive API v3",

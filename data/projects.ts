@@ -396,6 +396,132 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "04",
+    slug: "penbridge",
+    title: "PenBridge",
+    subtitle: "120Hz Low-Latency Secondary Display & Windows Ink Stylus Bridge",
+    category: "Systems / Cross-Platform Native",
+    filterCategory: "Product & Web",
+    status: "Live",
+    accent: "blue",
+    year: "2026",
+    description:
+      "Galaxy Tab S Pen 태블릿을 USB-C·로컬 LAN 120Hz 액정 타블렛 및 확장 서브모니터로 전환하는 네이티브 브리지 (Rust · Kotlin)",
+    overview:
+      "유료 서드파티 앱이나 커스텀 커널 드라이버 설치 없이 Galaxy Tab S12+와 Windows 워크스테이션을 연결해 120Hz 액정 타블렛으로 활용하기 위해 설계한 크로스플랫폼 네이티브 프로젝트입니다. Rust 기반 호스트에서 DXGI Desktop Duplication과 D3D11 VideoProcessor, NVIDIA NVENC 하드웨어 H.264 인코더를 VRAM 내 Zero-Copy로 직결하고, Kotlin 안드로이드 클라이언트의 MediaCodec 저지연 디코딩 및 S Pen 필압·틸트·제스처 입력을 커스텀 32바이트 바이너리 프로토콜로 양방향 동기화했습니다.",
+    role: "Solo Systems Architecture, Brand Identity & Native Engineering (Rust · Kotlin)",
+    metrics: [
+      { label: "Video Pipeline", value: "DXGI 0-Copy · 120Hz NVENC" },
+      { label: "Host Binary", value: "1.33 MB Pure Rust Tray" },
+      { label: "Auto-Connect", value: "ADB · USB Tether · LAN" },
+    ],
+    highlights: [
+      "DXGI Desktop Duplication → D3D11VideoProcessor(BGRA→NV12) → Media Foundation Hardware H.264 MFT(RTX 4070 Ti SUPER NVENC) GPU Zero-Copy 120fps 스트리밍 파이프라인 및 하이브리드 iGPU/dGPU 어댑터 자동 매칭 구현",
+      "32바이트 고정 Little-Endian 바이너리 프로토콜과 Win32 `CreateSyntheticPointerDevice(PT_PEN)` 상태 머신으로 필압(감마 커브 조절)·틸트·호버·지우개 및 두/세 손가락 탭 실행취소(`Ctrl+Z`/`Ctrl+Y`) 단축키 주입 구현",
+      "USB ADB · USB 테더링(`rndis`/`ncm`, 디버깅 불필요) · Wi-Fi LAN 3단계 UDP 자동 탐색(`HostResolver`)과 콘솔 없는 1.33 MB 순수 Rust 트레이 앱(`PenBridge.exe`), 서명된 Release APK, E-4 모노크롬 플래티넘 SVG 브랜드 아이덴티티 패키징",
+    ],
+    architecture: [
+      {
+        layer: "GPU Capture & Encode",
+        title: "DXGI Desktop Duplication → D3D11VideoProcessor → NVENC MFT",
+        detail:
+          "가상 데스크톱 프레임을 CPU 복사 없이 VRAM에서 `NV12` 링 버퍼로 변환한 뒤 저지연 CBR(`AVLowLatencyMode`) H.264 Annex-B 비트스트림으로 TCP `:7879` 송출",
+      },
+      {
+        layer: "Stylus & Shortcuts",
+        title: "32-Byte Binary Framing → Windows Ink (PT_PEN) & SendInput",
+        detail:
+          "Android `MotionEvent.historySize` 전수 추출 샘플을 `TCP_NODELAY` `:7878`로 수신해 가상 데스크톱 원점(`SM_XVIRTUALSCREEN`) 보정 후 Windows Ink 필압·틸트·단축키로 주입",
+      },
+      {
+        layer: "3-Tier Discovery",
+        title: "ADB Watchdog + UDP :7880 Responder → Multi-Interface Resolver",
+        detail:
+          "루프백(`adb reverse`) → USB 테더링 서브넷 브로드캐스트 → Wi-Fi LAN 순으로 0.1초 내 PC 호스트를 자동 탐색해 별도 IP 입력 없이 유선/무선 자동 연결",
+      },
+      {
+        layer: "Client & Packaging",
+        title: "MediaCodec SurfaceView + 1.33 MB Win32 Tray App",
+        detail:
+          "하드웨어 디코더(`KEY_LOW_LATENCY`) 출력 영역(`videoBounds`)에 S Pen 좌표를 1:1 매핑하고, 콘솔 없는 Windows 트레이 앱(`.exe`)과 서명된 Release `.apk`로 배포",
+      },
+    ],
+    decisions: [
+      {
+        topic: "커널 드라이버 개발 vs User-Mode 네이티브 조합",
+        considered: "커스텀 UMDF2 가상 디스플레이 + KMDF Virtual HID 펜 드라이버 직접 구현",
+        chosen: "Win32 `CreateSyntheticPointerDevice(PT_PEN)` + 오픈소스 `Virtual-Display-Driver` 연동",
+        rationale:
+          "커스텀 커널 드라이버는 배포 시 유료 EV 코드 서명과 WHQL 인증이 필수이며 시스템 안정성 리스크가 큽니다. User-Mode Win32 Ink API와 기존 검증된 IDD를 조합해 1인 개발로도 클립스튜디오·원노트 등에서 즉시 동작하는 실사용 완성도를 확보했습니다.",
+      },
+      {
+        topic: "호스트 런타임 및 UI 아키텍처",
+        considered: "C#(.NET) 또는 Tauri/Electron 웹뷰 기반 데스크톱 호스트",
+        chosen: "GC 없는 순수 Rust(`windows-rs`) 코어 + Win32 시스템 트레이(`PenBridge.exe`)",
+        rationale:
+          "120Hz 화면 캡처와 240Hz+ 펜 입력 파이프라인에서는 가비지 컬렉션 스터터를 원천 차단하는 것이 핵심입니다. Rust 단일 워크스페이스(`host-core`/`host-tray`/`host-cli`)로 1.33 MB 초경량 상주 바이너리와 제로 지터 성능을 동시에 달성했습니다.",
+      },
+      {
+        topic: "USB 디버깅 의존성 제거 전략",
+        considered: "ADB 포트 포워딩 단독 유지 또는 WinUSB/AOA 커스텀 드라이버 바인딩",
+        chosen: "ADB + USB 테더링(RNDIS/NCM) + Wi-Fi LAN 3단계 UDP 자동 탐색 하이브리드",
+        rationale:
+          "WinUSB/AOA는 기존 삼성 MTP 파일 전송과 충돌할 수 있는 반면, USB 테더링 인터페이스 우선 탐색을 추가하면 드라이버 설치나 USB 디버깅 없이도 C-to-C 1Gbps+ 유선 속도와 무선 LAN 폴백을 한 번에 지원할 수 있습니다.",
+      },
+    ],
+    troubleshooting: [
+      {
+        problem:
+          "Ryzen 7800X3D(내장 Radeon iGPU) + RTX 4070 Ti SUPER 듀얼 GPU 환경에서 `MFTEnumEx` 첫 번째 하드웨어 인코더(`AMDh264Encoder`)가 NVIDIA `ID3D11Device` 바인딩을 `E_FAIL (0x80004005)`로 거부하고, 백그라운드 세션에서 DXGI `DuplicateOutput`이 `E_ACCESSDENIED`를 반환하는 문제",
+        solution:
+          "캡처 스레드 시작 시 `OpenInputDesktop`/`SetThreadDesktop`으로 활성 입력 데스크톱에 연결(GDI→NVENC 자동 폴백 포함)하고, 모든 하드웨어 H.264 MFT 후보를 순회하며 현재 D3D11 어댑터와 일치하는 `NVIDIA H.264 Encoder MFT`를 자동 선택하도록 개선했습니다.",
+      },
+      {
+        problem:
+          "주 모니터(`0..2560`) 왼쪽에 보조 모니터(`-2560..0`)가 배치된 듀얼 QHD 환경에서 `InjectSyntheticPointerInput` 좌표가 모니터 간 뒤바뀌고 음수 좌표가 우측 끝으로 클램핑되는 현상",
+        solution:
+          "`PER_MONITOR_AWARE_V2` DPI 인식을 활성화하고, `InjectSyntheticPointerInput`이 요구하는 0-기반 가상 데스크톱 원점(`x - SM_XVIRTUALSCREEN`, `y - SM_YVIRTUALSCREEN`)으로 좌표를 변환해 듀얼 모니터 실시간 전환(`M1/2 ⇄`) 시 픽셀 오차 없이 1:1 매칭되도록 해결했습니다.",
+      },
+      {
+        problem:
+          "Android `Socket`에서 `connect()` 이전 `tcpNoDelay = true` 설정으로 연결 예외가 발생하고, Windows Ink 필압이 클립스튜디오에서 일반 마우스 클릭으로 강등되는 문제",
+        solution:
+          "`connect()` 직후 소켓 옵션을 적용하고, `POINTER_FLAG_FIRSTBUTTON`·`ButtonChangeType(FIRSTBUTTON_DOWN/UP)` 및 `DOWN` 직전 `INRANGE` 호버 상태 머신을 보강해 Windows Ink 스타일러스 테스트와 클립스튜디오(`Tablet PC` 모드) 필압을 정상 검증했습니다.",
+      },
+    ],
+    roadmap: [
+      {
+        phase: "Next 01 · Virtual Display",
+        title: "16:10 전용 가상 모니터 원클릭 토글 내장",
+        detail:
+          "현재 제공 중인 `Virtual-Display-Driver` 자동 프리셋 스크립트(`2800×1752 @ 120Hz`)를 트레이 메뉴에서 직접 켜고 끌 수 있도록 통합",
+      },
+      {
+        phase: "Next 02 · Gestures & Stylus",
+        title: "멀티터치 핀치 줌·캔버스 회전 및 사이드 버튼 커스터마이징",
+        detail:
+          "두 손가락 핀치 줌·팬 제스처와 S Pen 배럴 버튼의 앱별 단축키(스포이드·지우개·우클릭) 매핑 설정 추가",
+      },
+      {
+        phase: "Next 03 · Codec & Color",
+        title: "HEVC(H.265) 10-bit 및 Wi-Fi 동적 비트레이트 제어",
+        detail:
+          "무선 LAN 대역폭 변화에 따른 적응형 비트레이트 튜닝과 색 재현력 강화를 위한 HEVC 4:4:4 / 10-bit 프로파일 확장",
+      },
+    ],
+    techStack: [
+      "Rust",
+      "Win32 / DXGI",
+      "NVIDIA NVENC",
+      "Windows Ink",
+      "Kotlin",
+      "Android MediaCodec",
+      "TCP / UDP",
+    ],
+    githubUrl: "https://github.com/Default-Plus/PenBridge",
+    releaseUrl: "https://github.com/Default-Plus/PenBridge/releases",
+  },
+  {
+    id: "05",
     slug: "cafe-de-receipt",
     title: "Café De Receipt",
     subtitle: "Interactive Web Audio Ambient Mixer & Receipt Printer",
@@ -481,7 +607,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://cafe-de-receipt.vercel.app/",
   },
   {
-    id: "05",
+    id: "06",
     slug: "archive-cat",
     title: "ARCHIVE_CAT",
     subtitle: "Hybrid RAG Knowledge Assistant & Persistent Vector Archive",
@@ -559,7 +685,7 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Default-Plus/archive-cat-rag",
   },
   {
-    id: "06",
+    id: "07",
     slug: "bowone-portfolio",
     title: "BOWONE Portfolio",
     subtitle: "Artist Portfolio Renewal, Data Schema & CI/CD Security Architecture",
@@ -625,7 +751,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://portfolio-bowone.vercel.app/",
   },
   {
-    id: "07",
+    id: "08",
     slug: "exam-hub",
     title: "Exam Hub",
     subtitle: "Structured Exam Quiz & Mistake Review Platform",
@@ -690,7 +816,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://exam-hub-gold.vercel.app/",
   },
   {
-    id: "08",
+    id: "09",
     slug: "nsmc-sentiment-lab",
     title: "NSMC Sentiment Lab",
     subtitle: "Pretrained klue/bert-base vs. From-Scratch Transformer Comparative Study",
