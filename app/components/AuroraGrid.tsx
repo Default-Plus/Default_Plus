@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 const VERTEX_SHADER = `
@@ -61,6 +61,7 @@ export default function AuroraGrid({
   reducedMotion,
   targetCameraPos,
 }: AuroraGridProps) {
+  const { camera, invalidate } = useThree();
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const smoothedMouse = useRef(new THREE.Vector2(0, 0));
   const targetVec = useRef(new THREE.Vector3(...targetCameraPos));
@@ -87,7 +88,18 @@ export default function AuroraGrid({
 
   useEffect(() => {
     targetVec.current.set(targetCameraPos[0], targetCameraPos[1], targetCameraPos[2]);
-  }, [targetCameraPos]);
+    if (reducedMotion) {
+      camera.position.set(targetCameraPos[0], targetCameraPos[1], targetCameraPos[2]);
+      camera.lookAt(0, -14, 0);
+      invalidate();
+    }
+  }, [targetCameraPos, reducedMotion, camera, invalidate]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      invalidate();
+    }
+  }, [geometry, reducedMotion, invalidate]);
 
   useEffect(() => {
     return () => {

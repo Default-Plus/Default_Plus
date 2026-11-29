@@ -203,6 +203,7 @@ export function PersistentScene() {
         >
           <WebGLErrorBoundary onError={() => setWebglFailed(true)}>
             <Canvas
+              frameloop={reducedMotion ? "demand" : "always"}
               dpr={[1, 1.5]}
               camera={{ position: [0, 8, 20], fov: 60 }}
               gl={{

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   PROJECT_FILTERS,
@@ -9,10 +9,30 @@ import {
 } from "@/data/projects";
 import ProjectVisualPreview from "../components/ProjectVisualPreview";
 import YeobaekDownloadControl from "../components/YeobaekDownloadControl";
+import Footer from "../components/Footer";
 
 export default function ProjectsClient() {
   const [activeFilter, setActiveFilter] =
     useState<ProjectFilterCategory>("All");
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const [showRightFade, setShowRightFade] = useState(false);
+
+  useEffect(() => {
+    const el = tabListRef.current;
+    if (!el) return;
+
+    const updateFade = () => {
+      setShowRightFade(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+    };
+
+    updateFade();
+    el.addEventListener("scroll", updateFade, { passive: true });
+    window.addEventListener("resize", updateFade);
+    return () => {
+      el.removeEventListener("scroll", updateFade);
+      window.removeEventListener("resize", updateFade);
+    };
+  }, []);
 
   const counts = useMemo(() => {
     const map: Record<ProjectFilterCategory, number> = {
@@ -52,38 +72,47 @@ export default function ProjectsClient() {
           </p>
         </header>
 
-        {/* Category Filter Tabs (Horizontal scroll strip on mobile) */}
-        <div
-          role="tablist"
-          aria-label="Project categories"
-          className="no-scrollbar -mx-5 mb-10 flex flex-nowrap items-center gap-2 overflow-x-auto border-y border-white/10 px-5 py-3.5 sm:mx-0 sm:mb-14 sm:flex-wrap sm:px-0 sm:py-4"
-        >
-          {PROJECT_FILTERS.map((filter) => {
-            const isSelected = activeFilter === filter;
-            return (
-              <button
-                key={filter}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveFilter(filter)}
-                className={`inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-[11px] font-mono uppercase tracking-widest transition-all sm:px-4 ${
-                  isSelected
-                    ? "bg-white font-bold text-black"
-                    : "border border-white/10 bg-white/[0.02] text-gray-400 hover:border-white/30 hover:text-white"
-                }`}
-              >
-                <span>{filter}</span>
-                <span
-                  className={`text-[10px] ${
-                    isSelected ? "text-black/60" : "text-gray-600"
+        {/* Category Filter Tabs (Horizontal scroll strip on mobile with right fade cue) */}
+        <div className="relative -mx-5 mb-10 border-y border-white/10 sm:mx-0 sm:mb-14">
+          <div
+            ref={tabListRef}
+            role="tablist"
+            aria-label="Project categories"
+            className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto px-5 py-3.5 sm:flex-wrap sm:px-0 sm:py-4"
+          >
+            {PROJECT_FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-[11px] font-mono uppercase tracking-widest transition-all sm:px-4 ${
+                    isSelected
+                      ? "bg-white font-bold text-black"
+                      : "border border-white/10 bg-white/[0.02] text-gray-400 hover:border-white/30 hover:text-white"
                   }`}
                 >
-                  {counts[filter]}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{filter}</span>
+                  <span
+                    className={`text-[10px] ${
+                      isSelected ? "text-black/60" : "text-gray-600"
+                    }`}
+                  >
+                    {counts[filter]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {showRightFade && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-0 bottom-0 w-12 bg-gradient-to-l from-black via-black/80 to-transparent sm:hidden"
+            />
+          )}
         </div>
 
         {/* Projects Grid */}
@@ -182,6 +211,8 @@ export default function ProjectsClient() {
           ))}
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

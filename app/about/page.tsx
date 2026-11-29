@@ -7,6 +7,7 @@ import {
   TIMELINE,
 } from "@/data/profile";
 import CopyButton from "../components/CopyButton";
+import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "About",
@@ -117,7 +118,7 @@ export default function AboutPage() {
             {SKILL_GROUPS.map((group) => (
               <div
                 key={group.category}
-                className="flex flex-col justify-between border border-white/10 bg-zinc-950/75 p-5 sm:p-6 md:p-7"
+                className="flex flex-col justify-start border border-white/10 bg-zinc-950/75 p-5 sm:p-6 md:p-7"
               >
                 <div>
                   <h3 className="text-base font-bold text-white md:text-lg">
@@ -208,9 +209,7 @@ export default function AboutPage() {
         </section>
       </main>
 
-      <footer className="px-5 py-8 text-center font-mono text-[9px] uppercase tracking-[0.35em] text-gray-700 sm:p-10 sm:tracking-[0.5em]">
-        © 2026 Crafted by {SITE_CONFIG.handle}
-      </footer>
+      <Footer maxWidthClass="max-w-6xl" />
     </div>
   );
 }

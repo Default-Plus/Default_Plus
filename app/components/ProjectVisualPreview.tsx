@@ -373,8 +373,8 @@ export default function ProjectVisualPreview({
         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent.glow} opacity-60 transition-opacity duration-500 group-hover:opacity-100`}
       />
 
-      <div className="relative z-10 flex items-center justify-between gap-2.5">
-        <span className="min-w-0 truncate text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400 sm:tracking-[0.22em]">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 sm:flex-nowrap">
+        <span className="min-w-0 text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-400 sm:truncate sm:tracking-[0.22em]">
           {project.id} {"//"} {project.category}
         </span>
         <span
@@ -388,24 +388,32 @@ export default function ProjectVisualPreview({
         <SignatureGraphic slug={project.slug} />
       </div>
 
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
-        <div className="flex flex-wrap gap-1.5">
-          {project.techStack.slice(0, isHero ? 7 : 4).map((tech) => (
+      <div
+        className={`relative z-10 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3 ${
+          isHero ? "flex-wrap" : "flex-nowrap"
+        }`}
+      >
+        <div
+          className={`flex min-w-0 items-center gap-1.5 ${
+            isHero ? "flex-wrap" : "flex-wrap sm:flex-nowrap sm:overflow-hidden"
+          }`}
+        >
+          {project.techStack.slice(0, isHero ? 7 : 3).map((tech) => (
             <span
               key={tech}
-              className="border border-white/10 bg-black/50 px-2 py-0.5 text-[9px] font-mono text-gray-300"
+              className="shrink-0 border border-white/10 bg-black/50 px-2 py-0.5 text-[9px] font-mono text-gray-300"
             >
               {tech}
             </span>
           ))}
-          {!isHero && project.techStack.length > 4 && (
-            <span className="px-1.5 py-0.5 text-[9px] font-mono text-gray-500">
-              +{project.techStack.length - 4}
+          {!isHero && project.techStack.length > 3 && (
+            <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-mono text-gray-500">
+              +{project.techStack.length - 3}
             </span>
           )}
         </div>
         {!isHero && (
-          <span className="hidden text-[10px] font-mono uppercase tracking-widest text-gray-400 transition-colors group-hover:text-white sm:inline">
+          <span className="hidden shrink-0 whitespace-nowrap text-[10px] font-mono uppercase tracking-widest text-gray-400 transition-colors group-hover:text-white sm:inline">
             Read Case Study →
           </span>
         )}

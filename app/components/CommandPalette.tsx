@@ -22,6 +22,8 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const items = useMemo<CommandItem[]>(() => {
     const navItems: CommandItem[] = [
@@ -80,8 +82,14 @@ export default function CommandPalette() {
         hint: "Clipboard",
         keywords: "email copy contact mail 이메일 복사 연락처",
         action: () => {
-          void navigator.clipboard?.writeText(SITE_CONFIG.email);
-          showToast(`Email copied: ${SITE_CONFIG.email}`);
+          void (async () => {
+            try {
+              await navigator.clipboard.writeText(SITE_CONFIG.email);
+              showToast(`Email copied: ${SITE_CONFIG.email}`);
+            } catch {
+              showToast("Clipboard unavailable");
+            }
+          })();
           closePalette();
         },
       },
@@ -144,6 +152,11 @@ export default function CommandPalette() {
     };
   }, [isPaletteOpen]);
 
+  useEffect(() => {
+    if (!isPaletteOpen) return;
+    itemRefs.current[clampedIndex]?.scrollIntoView({ block: "nearest" });
+  }, [isPaletteOpen, clampedIndex]);
+
   if (!isPaletteOpen) return null;
 
   const handleClose = () => {
@@ -156,6 +169,23 @@ export default function CommandPalette() {
     if (e.key === "Escape") {
       e.preventDefault();
       handleClose();
+      return;
+    }
+    if (e.key === "Tab" && dialogRef.current) {
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'input, button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
       return;
     }
     if (e.key === "ArrowDown") {
@@ -193,6 +223,7 @@ export default function CommandPalette() {
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 px-4 pt-5 backdrop-blur-md sm:pt-[14vh]"
     >
       <div
+        ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-xl overflow-hidden border border-white/15 bg-zinc-950/95 shadow-2xl"
       >
@@ -235,6 +266,9 @@ export default function CommandPalette() {
                     </div>
                   )}
                   <button
+                    ref={(el) => {
+                      itemRefs.current[idx] = el;
+                    }}
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => {

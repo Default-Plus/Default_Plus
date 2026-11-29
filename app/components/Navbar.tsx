@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSceneUI } from "./PersistentScene";
+import ShortcutKey from "./ShortcutKey";
 
 const NAV_ITEMS = [
   { label: "Projects", href: "/projects" },
@@ -80,20 +81,7 @@ export default function Navbar() {
             aria-label="Open quick search palette"
             className="inline-flex h-8 items-center justify-center gap-1 border border-white/10 bg-white/[0.04] px-2.5 text-[10px] font-mono tracking-wider text-gray-300 transition-all hover:border-blue-500/40 hover:bg-white/[0.08] hover:text-white active:scale-95"
           >
-            <svg
-              width="11"
-              height="11"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
-            </svg>
-            <span>K</span>
+            <ShortcutKey iconSize={11} />
           </button>
         </div>
       </nav>

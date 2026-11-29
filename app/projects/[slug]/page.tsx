@@ -11,6 +11,8 @@ import { SITE_CONFIG } from "@/data/profile";
 import ProjectVisualPreview from "@/app/components/ProjectVisualPreview";
 import CopyButton from "@/app/components/CopyButton";
 import YeobaekDownloadControl from "@/app/components/YeobaekDownloadControl";
+import InlineCodeText from "@/app/components/InlineCodeText";
+import Footer from "@/app/components/Footer";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -174,7 +176,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             01 {"//"} Overview &amp; Context
           </h2>
           <p className="text-sm leading-7 text-gray-300 sm:leading-8 md:text-base">
-            {project.overview}
+            <InlineCodeText text={project.overview} />
           </p>
         </section>
 
@@ -195,10 +197,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   </span>
                 </div>
                 <h3 className="mb-2 text-base font-bold text-white">
-                  {step.title}
+                  <InlineCodeText text={step.title} />
                 </h3>
                 <p className="text-xs leading-relaxed text-gray-400 md:text-sm">
-                  {step.detail}
+                  <InlineCodeText text={step.detail} />
                 </p>
               </div>
             ))}
@@ -219,7 +221,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <span className="mt-0.5 font-mono text-xs text-blue-500 sm:mt-1">
                   →
                 </span>
-                <span>{point}</span>
+                <span>
+                  <InlineCodeText text={point} />
+                </span>
               </li>
             ))}
           </ul>
@@ -237,7 +241,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 className="space-y-4 border border-white/10 bg-zinc-950/80 p-5 sm:p-6 md:p-7"
               >
                 <h3 className="text-base font-bold text-white md:text-lg">
-                  {decision.topic}
+                  <InlineCodeText text={decision.topic} />
                 </h3>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div className="border border-white/10 bg-white/[0.02] p-3.5">
@@ -245,7 +249,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                       Alternative Considered
                     </div>
                     <div className="mt-1 text-xs text-gray-300 md:text-sm">
-                      {decision.considered}
+                      <InlineCodeText text={decision.considered} />
                     </div>
                   </div>
                   <div className="border border-emerald-500/30 bg-emerald-500/[0.06] p-3.5">
@@ -253,12 +257,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                       Chosen Approach
                     </div>
                     <div className="mt-1 text-xs font-medium text-white md:text-sm">
-                      {decision.chosen}
+                      <InlineCodeText text={decision.chosen} />
                     </div>
                   </div>
                 </div>
                 <p className="text-xs leading-relaxed text-gray-400 md:text-sm">
-                  {decision.rationale}
+                  <InlineCodeText text={decision.rationale} />
                 </p>
               </div>
             ))}
@@ -281,7 +285,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     Issue 0{idx + 1}
                   </span>
                   <p className="mt-1 text-sm font-medium text-white">
-                    {item.problem}
+                    <InlineCodeText text={item.problem} />
                   </p>
                 </div>
                 <div className="border-t border-white/10 pt-3">
@@ -289,7 +293,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     Resolution
                   </span>
                   <p className="mt-1 text-xs leading-relaxed text-gray-300 md:text-sm">
-                    {item.solution}
+                    <InlineCodeText text={item.solution} />
                   </p>
                 </div>
               </div>
@@ -313,10 +317,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     {item.phase}
                   </span>
                   <h3 className="mt-2 text-sm font-bold text-white sm:text-base">
-                    {item.title}
+                    <InlineCodeText text={item.title} />
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-gray-400">
-                    {item.detail}
+                    <InlineCodeText text={item.detail} />
                   </p>
                 </div>
               ))}
@@ -375,6 +379,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           )}
         </nav>
       </main>
+
+      <Footer maxWidthClass="max-w-5xl" />
     </div>
   );
 }
