@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "DEFAULT_PLUS — Designing the New Standard";
+export const alt = "DEFAULT_PLUS — Product Engineer & Designer";
 export const size = {
   width: 1200,
   height: 630,
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            DEVELOPER &amp; DESIGNER
+            PRODUCT ENGINEER &amp; DESIGNER
           </div>
         </div>
 
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
               fontWeight: 400,
             }}
           >
-            Adding Value to the Default. Pay attention to the Basics.
+            Adding Value to the Default. Product · UI/UX · AI · Backend.
           </div>
         </div>
 

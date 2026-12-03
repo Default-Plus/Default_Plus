@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS_SUMMARY } from "@/data/projects-summary";
 import { SITE_CONFIG } from "@/data/profile";
 import { useSceneUI } from "./PersistentScene";
 
@@ -62,12 +62,12 @@ export default function CommandPalette() {
       },
     ];
 
-    const projectItems: CommandItem[] = PROJECTS.map((project) => ({
+    const projectItems: CommandItem[] = PROJECTS_SUMMARY.map((project) => ({
       id: `project-${project.slug}`,
       group: "Case Studies",
       label: `${project.id} — ${project.title}`,
-      hint: project.category,
-      keywords: `${project.title} ${project.subtitle} ${project.category} ${project.techStack.join(" ")}`,
+      hint: `${project.filterCategory} · ${project.category}`,
+      keywords: `${project.title} ${project.subtitle} ${project.category} ${project.filterCategory} ${project.focusAreas.join(" ")} ${project.problemSummary} ${project.techStack.join(" ")}`,
       action: () => {
         router.push(`/projects/${project.slug}`);
         closePalette();

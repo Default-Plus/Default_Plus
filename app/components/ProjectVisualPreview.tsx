@@ -1,9 +1,9 @@
 import React from "react";
-import type { Project } from "@/data/projects";
+import type { ProjectSummary } from "@/data/project-types";
 
 interface ProjectVisualPreviewProps {
-  project: Project;
-  variant?: "card" | "hero";
+  project: ProjectSummary;
+  variant?: "card" | "spotlight" | "hero";
 }
 
 const ACCENT_STYLES = {
@@ -349,13 +349,16 @@ export default function ProjectVisualPreview({
 }: ProjectVisualPreviewProps) {
   const accent = ACCENT_STYLES[project.accent];
   const isHero = variant === "hero";
+  const isSpotlight = variant === "spotlight";
 
   return (
     <div
       className={`relative overflow-hidden border border-white/10 bg-zinc-950 ${
         isHero
           ? "min-h-[240px] p-5 sm:p-8 md:min-h-[320px] md:p-10"
-          : "min-h-[248px] p-4 sm:aspect-[16/10] sm:min-h-0 sm:p-5 md:p-6"
+          : isSpotlight
+            ? "h-full min-h-[260px] p-4 sm:p-5 md:p-6"
+            : "min-h-[248px] p-4 sm:aspect-[16/10] sm:min-h-0 sm:p-5 md:p-6"
       } flex flex-col justify-between transition-colors duration-300 group-hover:border-blue-500/40`}
     >
       <div
@@ -390,15 +393,17 @@ export default function ProjectVisualPreview({
 
       <div
         className={`relative z-10 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3 ${
-          isHero ? "flex-wrap" : "flex-nowrap"
+          isHero || isSpotlight ? "flex-wrap" : "flex-nowrap"
         }`}
       >
         <div
           className={`flex min-w-0 items-center gap-1.5 ${
-            isHero ? "flex-wrap" : "flex-wrap sm:flex-nowrap sm:overflow-hidden"
+            isHero || isSpotlight
+              ? "flex-wrap"
+              : "flex-wrap sm:flex-nowrap sm:overflow-hidden"
           }`}
         >
-          {project.techStack.slice(0, isHero ? 7 : 3).map((tech) => (
+          {project.techStack.slice(0, isHero ? 7 : isSpotlight ? 5 : 3).map((tech) => (
             <span
               key={tech}
               className="shrink-0 border border-white/10 bg-black/50 px-2 py-0.5 text-[9px] font-mono text-gray-300"
@@ -406,13 +411,13 @@ export default function ProjectVisualPreview({
               {tech}
             </span>
           ))}
-          {!isHero && project.techStack.length > 3 && (
+          {!isHero && project.techStack.length > (isSpotlight ? 5 : 3) && (
             <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-mono text-gray-500">
-              +{project.techStack.length - 3}
+              +{project.techStack.length - (isSpotlight ? 5 : 3)}
             </span>
           )}
         </div>
-        {!isHero && (
+        {!isHero && !isSpotlight && (
           <span className="hidden shrink-0 whitespace-nowrap text-[10px] font-mono uppercase tracking-widest text-gray-400 transition-colors group-hover:text-white sm:inline">
             Read Case Study →
           </span>

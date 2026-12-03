@@ -5,21 +5,32 @@ import { notFound } from "next/navigation";
 import {
   getAdjacentProjects,
   getProjectBySlug,
-  PROJECTS,
+  PROJECTS_SUMMARY,
 } from "@/data/projects";
 import { SITE_CONFIG } from "@/data/profile";
 import ProjectVisualPreview from "@/app/components/ProjectVisualPreview";
 import CopyButton from "@/app/components/CopyButton";
 import YeobaekDownloadControl from "@/app/components/YeobaekDownloadControl";
 import InlineCodeText from "@/app/components/InlineCodeText";
+import ArchitectureFlow from "@/app/components/ArchitectureFlow";
 import Footer from "@/app/components/Footer";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const SECTION_ANCHORS = [
+  { id: "overview", num: "01", label: "Overview" },
+  { id: "problem", num: "02", label: "Problem" },
+  { id: "product-thinking", num: "03", label: "Product Thinking" },
+  { id: "architecture", num: "04", label: "Architecture" },
+  { id: "challenges", num: "05", label: "Challenges" },
+  { id: "learning", num: "06", label: "Learning" },
+  { id: "tech-stack", num: "07", label: "Tech Stack" },
+] as const;
+
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  return PROJECTS_SUMMARY.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -63,8 +74,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             href="/projects"
             className="text-xs font-mono uppercase tracking-[0.18em] text-gray-400 transition-colors hover:text-white sm:tracking-[0.2em]"
           >
-            <span className="sm:hidden">← Archive</span>
-            <span className="hidden sm:inline">← Back to Archive</span>
+            <span className="sm:hidden">← Projects</span>
+            <span className="hidden sm:inline">← Back to Projects</span>
           </Link>
           <CopyButton
             value={shareUrl}
@@ -80,6 +91,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               {project.id} {"//"} {project.category}
             </span>
             <span className="text-gray-600">·</span>
+            <span className="text-gray-400">{project.filterCategory}</span>
+            <span className="text-gray-600">·</span>
             <span className="text-gray-400">{project.year}</span>
             <span className="border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[9px] text-gray-200 sm:px-2.5 sm:text-[10px]">
               {project.status}
@@ -94,12 +107,30 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {project.description}
           </p>
 
-          <div className="space-y-1.5 border border-white/10 bg-white/[0.03] p-4 md:p-5">
+          {/* Focus Areas */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.focusAreas.map((area) => (
+              <span
+                key={area}
+                className="border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[10px] font-mono text-gray-200"
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 border border-white/10 bg-white/[0.03] p-4 sm:grid-cols-2 md:p-5">
             <div className="text-xs font-mono text-blue-400">
               ● Role: <span className="text-gray-100">{project.role}</span>
             </div>
+            <div className="text-xs font-mono text-emerald-400">
+              ● Scope:{" "}
+              <span className="text-gray-100">
+                {project.year} · {project.participation}
+              </span>
+            </div>
             {project.credits && (
-              <div className="text-xs font-mono text-gray-400">
+              <div className="text-xs font-mono text-gray-400 sm:col-span-2">
                 ● Collaboration:{" "}
                 <span className="text-gray-200">{project.credits}</span>
               </div>
@@ -166,75 +197,153 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </section>
 
         {/* Visual Banner */}
-        <div className="group mb-12 sm:mb-16">
+        <div className="group mb-8 sm:mb-10">
           <ProjectVisualPreview project={project} variant="hero" />
         </div>
 
-        {/* 01 Overview */}
-        <section className="mb-12 space-y-3 sm:mb-16 sm:space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            01 {"//"} Overview &amp; Context
-          </h2>
-          <p className="text-sm leading-7 text-gray-300 sm:leading-8 md:text-base">
-            <InlineCodeText text={project.overview} />
-          </p>
-        </section>
+        {/* Section Jump Index */}
+        <nav
+          aria-label="Case study sections"
+          className="no-scrollbar mb-12 flex flex-nowrap items-center gap-2 overflow-x-auto border-y border-white/10 py-3 sm:mb-16 sm:flex-wrap"
+        >
+          {SECTION_ANCHORS.map((sec) => (
+            <a
+              key={sec.id}
+              href={`#${sec.id}`}
+              className="inline-flex shrink-0 items-center gap-1.5 border border-white/10 bg-white/[0.02] px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-gray-400 transition-colors hover:border-blue-500/40 hover:text-white"
+            >
+              <span className="text-blue-400">{sec.num}</span>
+              <span>{sec.label}</span>
+            </a>
+          ))}
+        </nav>
 
-        {/* 02 System Architecture */}
-        <section className="mb-12 space-y-5 sm:mb-16 sm:space-y-6">
+        {/* 01. Overview */}
+        <section
+          id="overview"
+          className="mb-14 scroll-mt-28 space-y-5 sm:mb-18"
+        >
           <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            02 {"//"} System Architecture
+            01 {"//"} Overview
           </h2>
-          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2">
-            {project.architecture.map((step, index) => (
-              <div
-                key={step.layer}
-                className="relative border border-white/10 bg-zinc-950/80 p-5 transition-colors hover:border-blue-500/40 sm:p-6"
-              >
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-400">
-                    Step 0{index + 1} · {step.layer}
-                  </span>
-                </div>
-                <h3 className="mb-2 text-base font-bold text-white">
-                  <InlineCodeText text={step.title} />
-                </h3>
-                <p className="text-xs leading-relaxed text-gray-400 md:text-sm">
-                  <InlineCodeText text={step.detail} />
-                </p>
+
+          <div className="space-y-4">
+            <p className="text-sm leading-7 text-gray-200 sm:leading-8 md:text-base">
+              <InlineCodeText text={project.overview} />
+            </p>
+
+            <div className="border-l-2 border-emerald-500/60 bg-zinc-950/75 px-4 py-3.5 sm:px-5">
+              <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-emerald-400">
+                Purpose
               </div>
-            ))}
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText text={project.purpose} />
+              </p>
+            </div>
+          </div>
+
+          <div className="border border-white/10 bg-zinc-950/70 p-5 sm:p-6">
+            <div className="mb-3.5 text-[10px] font-mono uppercase tracking-[0.24em] text-gray-500">
+              Core Capabilities
+            </div>
+            <ul className="space-y-3">
+              {project.highlights.map((point, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-gray-200 sm:gap-3 sm:text-sm md:text-[15px]"
+                >
+                  <span className="mt-0.5 font-mono text-xs text-blue-500 sm:mt-1">
+                    →
+                  </span>
+                  <span>
+                    <InlineCodeText text={point} />
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* 03 Engineering Highlights */}
-        <section className="mb-12 space-y-4 sm:mb-16 sm:space-y-5">
+        {/* 02. Problem */}
+        <section
+          id="problem"
+          className="mb-14 scroll-mt-28 space-y-5 border-t border-white/[0.08] pt-10 sm:mb-16 sm:pt-12"
+        >
           <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            03 {"//"} Engineering Highlights
+            02 {"//"} Problem
           </h2>
-          <ul className="space-y-3 border border-white/10 bg-zinc-950/70 p-5 sm:p-6 md:p-8">
-            {project.highlights.map((point, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-2.5 text-xs leading-relaxed text-gray-200 sm:gap-3 sm:text-sm md:text-base"
-              >
-                <span className="mt-0.5 font-mono text-xs text-blue-500 sm:mt-1">
-                  →
-                </span>
-                <span>
-                  <InlineCodeText text={point} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-amber-300">
+                Discovered Problem
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText text={project.problem.discovered} />
+              </p>
+            </div>
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-gray-400">
+                Existing Friction
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText text={project.problem.painPoint} />
+              </p>
+            </div>
+            <div className="border border-emerald-500/25 bg-emerald-500/[0.04] p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-400">
+                Why Solve It
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-200 md:text-sm">
+                <InlineCodeText text={project.problem.value} />
+              </p>
+            </div>
+          </div>
         </section>
 
-        {/* 04 Key Architectural Decisions */}
-        <section className="mb-12 space-y-5 sm:mb-16 sm:space-y-6">
+        {/* 03. Product Thinking */}
+        <section
+          id="product-thinking"
+          className="mb-14 scroll-mt-28 space-y-6 border-t border-white/[0.08] pt-10 sm:mb-16 sm:pt-12"
+        >
           <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            04 {"//"} Key Architectural Decisions
+            03 {"//"} Product Thinking
           </h2>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-blue-400">
+                Core User
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText text={project.productThinking.targetUser} />
+              </p>
+            </div>
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-400">
+                Target Experience
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText
+                  text={project.productThinking.targetExperience}
+                />
+              </p>
+            </div>
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-400">
+                Feature Criteria
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300 md:text-sm">
+                <InlineCodeText
+                  text={project.productThinking.featureCriteria}
+                />
+              </p>
+            </div>
+          </div>
+
           <div className="space-y-4">
+            <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-gray-500">
+              Alternatives &amp; Key Decisions
+            </div>
             {project.decisions.map((decision) => (
               <div
                 key={decision.topic}
@@ -269,79 +378,209 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
         </section>
 
-        {/* 05 Troubleshooting */}
-        <section className="mb-12 space-y-5 sm:mb-16 sm:space-y-6">
+        {/* 04. Architecture */}
+        <section
+          id="architecture"
+          className="mb-14 scroll-mt-28 space-y-5 border-t border-white/[0.08] pt-10 sm:mb-16 sm:space-y-6 sm:pt-12"
+        >
           <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            05 {"//"} Troubleshooting Log
+            04 {"//"} Architecture
           </h2>
-          <div className="space-y-4">
-            {project.troubleshooting.map((item, idx) => (
+
+          <ArchitectureFlow nodes={project.architectureFlow} />
+
+          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2">
+            {project.architecture.map((step, index) => (
               <div
-                key={idx}
-                className="space-y-3 border border-white/10 bg-zinc-950/80 p-5 sm:p-6"
+                key={step.layer}
+                className="relative border border-white/10 bg-zinc-950/80 p-5 transition-colors hover:border-blue-500/40 sm:p-6"
               >
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">
-                    Issue 0{idx + 1}
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-400">
+                    Layer 0{index + 1} · {step.layer}
                   </span>
-                  <p className="mt-1 text-sm font-medium text-white">
-                    <InlineCodeText text={item.problem} />
-                  </p>
                 </div>
-                <div className="border-t border-white/10 pt-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
-                    Resolution
-                  </span>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-300 md:text-sm">
-                    <InlineCodeText text={item.solution} />
-                  </p>
-                </div>
+                <h3 className="mb-2 text-base font-bold text-white">
+                  <InlineCodeText text={step.title} />
+                </h3>
+                <p className="text-xs leading-relaxed text-gray-400 md:text-sm">
+                  <InlineCodeText text={step.detail} />
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 06 Future Roadmap (Optional) */}
-        {project.roadmap && project.roadmap.length > 0 && (
-          <section className="mb-12 space-y-5 sm:mb-16 sm:space-y-6">
-            <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-              06 {"//"} Future Roadmap &amp; Next Steps
-            </h2>
-            <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
-              {project.roadmap.map((item) => (
-                <div
-                  key={item.phase}
-                  className="border border-white/10 bg-zinc-950/80 p-5 transition-colors hover:border-emerald-500/40 sm:p-6"
-                >
-                  <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-400">
-                    {item.phase}
+        {/* 05. Technical Challenges */}
+        <section
+          id="challenges"
+          className="mb-14 scroll-mt-28 space-y-5 border-t border-white/[0.08] pt-10 sm:mb-16 sm:space-y-6 sm:pt-12"
+        >
+          <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
+            05 {"//"} Technical Challenges
+          </h2>
+          <div className="space-y-4">
+            {project.troubleshooting.map((item, idx) => (
+              <div
+                key={idx}
+                className="space-y-3.5 border border-white/10 bg-zinc-950/80 p-5 sm:p-6"
+              >
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">
+                    Challenge 0{idx + 1} · Problem
                   </span>
-                  <h3 className="mt-2 text-sm font-bold text-white sm:text-base">
-                    <InlineCodeText text={item.title} />
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-400">
-                    <InlineCodeText text={item.detail} />
+                  <p className="mt-1 text-sm font-medium text-white">
+                    <InlineCodeText text={item.problem} />
                   </p>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
 
-        {/* Tech Stack */}
-        <section className="mb-14 space-y-4 sm:mb-20">
+                {(item.cause || item.considered) && (
+                  <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-3 md:grid-cols-2">
+                    {item.cause && (
+                      <div className="border border-white/10 bg-white/[0.02] p-3">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-gray-500">
+                          Root Cause
+                        </span>
+                        <p className="mt-1 text-xs leading-relaxed text-gray-300">
+                          <InlineCodeText text={item.cause} />
+                        </p>
+                      </div>
+                    )}
+                    {item.considered && (
+                      <div className="border border-white/10 bg-white/[0.02] p-3">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-gray-500">
+                          Options Considered
+                        </span>
+                        <p className="mt-1 text-xs leading-relaxed text-gray-300">
+                          <InlineCodeText text={item.considered} />
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="border-t border-white/10 pt-3">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
+                    Chosen Resolution
+                  </span>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-200 md:text-sm">
+                    <InlineCodeText text={item.solution} />
+                  </p>
+                </div>
+
+                {item.outcome && (
+                  <div className="border-l-2 border-emerald-500/60 bg-emerald-500/[0.05] px-3.5 py-2.5">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300">
+                      Outcome
+                    </span>
+                    <p className="mt-0.5 text-xs leading-relaxed text-gray-200">
+                      <InlineCodeText text={item.outcome} />
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 06. Learning & Next Steps */}
+        <section
+          id="learning"
+          className="mb-14 scroll-mt-28 space-y-5 border-t border-white/[0.08] pt-10 sm:mb-16 sm:space-y-6 sm:pt-12"
+        >
           <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
-            {project.roadmap && project.roadmap.length > 0 ? "07" : "06"}{" "}
-            {"//"} Tech Stack
+            06 {"//"} Learning &amp; Next Steps
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-mono text-gray-200"
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-400">
+                What I Learned
+              </div>
+              <ul className="mt-3 space-y-2.5">
+                {project.learningAndNextSteps.learnings.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-xs leading-relaxed text-gray-300 md:text-sm"
+                  >
+                    <span className="mt-0.5 font-mono text-emerald-400">·</span>
+                    <span>
+                      <InlineCodeText text={item} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border border-white/10 bg-zinc-950/80 p-5 sm:p-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-amber-300">
+                Current Limitations
+              </div>
+              <ul className="mt-3 space-y-2.5">
+                {project.learningAndNextSteps.limitations.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-xs leading-relaxed text-gray-300 md:text-sm"
+                  >
+                    <span className="mt-0.5 font-mono text-amber-300">·</span>
+                    <span>
+                      <InlineCodeText text={item} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {project.roadmap && project.roadmap.length > 0 && (
+            <div className="space-y-3">
+              <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-gray-500">
+                Planned Improvements &amp; Roadmap
+              </div>
+              <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-3">
+                {project.roadmap.map((item) => (
+                  <div
+                    key={item.phase}
+                    className="border border-white/10 bg-zinc-950/80 p-5 transition-colors hover:border-emerald-500/40 sm:p-6"
+                  >
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-400">
+                      {item.phase}
+                    </span>
+                    <h3 className="mt-2 text-sm font-bold text-white sm:text-base">
+                      <InlineCodeText text={item.title} />
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-gray-400">
+                      <InlineCodeText text={item.detail} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* 07. Tech Stack */}
+        <section
+          id="tech-stack"
+          className="mb-14 scroll-mt-28 space-y-5 border-t border-white/[0.08] pt-10 sm:mb-20 sm:pt-12"
+        >
+          <h2 className="text-xs font-mono uppercase tracking-[0.3em] text-blue-400">
+            07 {"//"} Tech Stack &amp; Roles
+          </h2>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {project.techStackDetails.map((tech) => (
+              <div
+                key={tech.name}
+                className="border border-white/10 bg-zinc-950/80 p-4 sm:p-5"
               >
-                {tech}
-              </span>
+                <div className="text-xs font-mono font-bold text-white sm:text-sm">
+                  <InlineCodeText text={tech.name} />
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
+                  <InlineCodeText text={tech.role} />
+                </p>
+              </div>
             ))}
           </div>
         </section>

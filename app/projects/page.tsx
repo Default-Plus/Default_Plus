@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS_SUMMARY } from "@/data/projects-summary";
 import ProjectsClient from "./ProjectsClient";
 
-const projectTitles = PROJECTS.map((project) => project.title).join(", ");
+const projectTitles = PROJECTS_SUMMARY.map((project) => project.title).join(", ");
 
 export const metadata: Metadata = {
-  title: "Archive",
-  description: `${projectTitles} 등 Default_Plus 프로젝트 아카이브.`,
+  title: "Projects",
+  description: `Product Engineer & Designer 포트폴리오 프로젝트 — ${projectTitles}.`,
 };
 
 export default function ProjectsPage() {

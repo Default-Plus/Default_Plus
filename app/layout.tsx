@@ -28,19 +28,24 @@ const notoSansKr = Noto_Sans_KR({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "DEFAULT_PLUS | Designing the New Standard",
+    default: "DEFAULT_PLUS | Product Engineer & Designer",
     template: "%s | DEFAULT_PLUS",
   },
-  description: "Pay attention to the Basics. For your better UX.",
+  description: SITE_CONFIG.introStatement,
   keywords: [
     "Default_Plus",
-    "Developer",
-    "Designer",
+    "Product Engineer",
+    "UI/UX",
+    "Frontend Engineering",
+    "AI Engineering",
+    "Machine Learning",
+    "Backend Engineering",
     "Next.js",
     "TypeScript",
-    "React Three Fiber",
     "RAG",
     "Yeobaek",
+    "Sem",
+    "ARCHIVE_CAT",
     "Portfolio",
   ],
   authors: [{ name: SITE_CONFIG.handle, url: SITE_CONFIG.githubUrl }],
@@ -50,15 +55,13 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.brand,
-    title: "DEFAULT_PLUS | Designing the New Standard",
-    description:
-      "Adding Value to the Default. Pay attention to the Basics. For your better UX.",
+    title: "DEFAULT_PLUS | Product Engineer & Designer",
+    description: `${SITE_CONFIG.tagline} ${SITE_CONFIG.introStatement}`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DEFAULT_PLUS | Designing the New Standard",
-    description:
-      "Adding Value to the Default. Pay attention to the Basics. For your better UX.",
+    title: "DEFAULT_PLUS | Product Engineer & Designer",
+    description: `${SITE_CONFIG.tagline} ${SITE_CONFIG.introStatement}`,
   },
   robots: {
     index: true,
@@ -79,7 +82,7 @@ const jsonLd = {
   name: SITE_CONFIG.brand,
   alternateName: SITE_CONFIG.handle,
   url: SITE_CONFIG.url,
-  description: "Pay attention to the Basics. For your better UX.",
+  description: SITE_CONFIG.introStatement,
 };
 
 export default function RootLayout({
