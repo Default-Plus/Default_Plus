@@ -1119,13 +1119,13 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
     role: "Product Planning, UI/UX & Frontend Engineering",
     metrics: [
       { label: "Core Loop", value: "Quiz → Mistake Note → Retry" },
-      { label: "Deployment", value: "Vercel Edge Static" },
-      { label: "Focus", value: "Fast Mobile & Keyboard UX" },
+      { label: "Quiz Modes", value: "MCQ · OX · Calc · Essay" },
+      { label: "Deployment", value: "Next.js 15 Static (Vercel)" },
     ],
     highlights: [
-      "과목·단원별 객관식/단답형 데이터를 타입 안전한 JSON 구조로 모델링해 신규 시험 세트 확장성 확보",
-      "오답 자동 수집 및 취약 문항 재풀이(Wrong-Answer Loop) UX 설계로 짧은 시간 내 회독 효율 향상",
-      "모바일 환경에서도 빠르게 문제를 풀고 해설을 확인하는 경량 반응형 인터페이스 구현",
+      "기존 과목별 개별 HTML 파일(v1)을 Next.js App Router 통합 구조(v2)로 전환하고 기존 파일을 archive로 분리해 유지보수 일원화",
+      "과목별 출제 유형에 맞춘 4종 풀이 모드(4지선다 · 함정 OX · 수식 계산 입력 · 서술형 키워드 자가채점)와 시험 직전 1장 치트시트 모달 구성",
+      "동일한 과목 데이터셋에서 웹 퀴즈와 태블릿 필기·인쇄용 A4 학습 PDF 문제집을 함께 생성해 활용",
     ],
     problem: {
       discovered:
@@ -1171,6 +1171,13 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       },
     ],
     decisions: [
+      {
+        topic: "정적 HTML 다중 파일(v1) → Next.js 통합 구조(v2) 전환",
+        considered: "과목마다 단일 HTML 파일을 복제해 관리하는 기존 정적 페이지 방식",
+        chosen: "공통 퀴즈 엔진 + 과목별 선언적 데이터 분리 (`Next.js App Router`)",
+        rationale:
+          "과목마다 객관식·OX·계산·서술형 등 시험 성격이 달라 파일 복제 방식의 유지보수 한계가 컸습니다. UI와 오답 저장 로직을 통합하고 과목 데이터만 분리해 기말 4과목에 빠르게 대응했습니다.",
+      },
       {
         topic: "학습 상태 유지 방식",
         considered: "회원가입 및 서버 DB 기반 학습 이력 저장",

@@ -280,7 +280,7 @@ export const PROJECTS_SUMMARY: ProjectSummary[] = [
       "Client State Persistence",
       "Mobile-First UI",
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Vercel"],
     demoUrl: "https://exam-hub-gold.vercel.app/",
   },
 ];
