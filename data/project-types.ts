@@ -7,7 +7,7 @@ export type ProjectFilterCategory =
   | "Technical Challenges"
   | "Other Experiments";
 
-export type ProjectStatus = "Live" | "Active" | "In Progress";
+export type ProjectStatus = "Live" | "Active" | "Completed" | "In Progress";
 
 export type ProjectAccent = "blue" | "emerald" | "purple" | "amber";
 

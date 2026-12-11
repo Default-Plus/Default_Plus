@@ -3,6 +3,7 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --font-noto-sans-kr: "Noto Sans KR";
 }
 
 @theme inline {

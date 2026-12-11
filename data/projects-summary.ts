@@ -115,13 +115,13 @@ export const PROJECTS_SUMMARY: ProjectSummary[] = [
     section: "research",
     category: "Machine Learning / NLP",
     filterCategory: "AI & Research",
-    status: "In Progress",
+    status: "Completed",
     accent: "purple",
     year: "2026",
     description:
-      "한국어 영화 리뷰(NSMC 20만 건) 기반 klue/bert-base(90.30%)와 직접 구현 경량 트랜스포머(83.54%, 25.3배 경량) 비교 연구",
+      "한국어 영화 리뷰(NSMC 20만 건) 기반 klue/bert-base(Test 90.33%)와 직접 구현 경량 트랜스포머(Test 83.24%, 25.3배 경량) 10종 통제 비교 연구",
     problemSummary:
-      "사전학습 대형 모델과 경량 직접 구현 모델 사이의 정확도·속도·오분류 구조 차이를 공정한 실험 통제 하에 검증하는 과제",
+      "사전학습 대형 모델과 경량 직접 구현 모델 간 정확도·효율·오류 패턴(대조 구문·고신뢰 과신)의 구조적 차이를 10종 통제 실험으로 규명한 연구",
     focusAreas: [
       "Machine Learning",
       "NLP",

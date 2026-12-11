@@ -438,141 +438,142 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
   },
 
   "nsmc-sentiment-lab": {
-    participation: "Team Project (Team Lead · NLP 모델링 · Custom Transformer 구현)",
+    participation: "Team Project (Team Lead · NLP 모델링 · Custom Transformer 구현 · 10종 통제 실험)",
     overview:
-      "한국어 영화 리뷰(NSMC 20만 건)에서 사전학습 `klue/bert-base`(1.11억) 미세 조정과 PyTorch 바닥부터 구현한 경량 Transformer(437만, 25.3배 경량)를 대조 실험하는 비교 연구입니다. Test 49,997건을 격리한 파이프라인에서 성능·효율과 오분류 패턴을 정량 분석합니다.",
+      "한국어 영화 리뷰(NSMC 199,992건)에서 사전학습 `klue/bert-base`(1.11억) 미세 조정과 PyTorch로 바닥부터 직접 구현한 경량 Pre-LN Transformer(437만, A의 4.0%)를 10종 통제 실험(`E00~E09`)으로 비교한 연구입니다. Test 49,997건을 SHA-256으로 완전 격리해 최종 1회만 평가했으며, 파라미터 분해·하위 집단·신뢰도·4-헤드 어텐션 시각화로 오류 메커니즘을 규명했습니다.",
     purpose:
-      "사전학습 대형 모델과 경량 직접 구현 모델의 격차가 장문·대조 구문·임베딩 희소성·확신도 과신 중 어디서 비롯되는지 공정한 통제 실험으로 규명하기 위해 수행했습니다.",
-    role: "Team Lead, NLP Modeling & Custom Transformer Implementation",
+      "단순 정확도 경쟁을 넘어, 사전학습 대형 모델과 경량 직접 구현 모델의 성능·효율 격차가 토큰화·인코더 깊이·데이터 규모·대조 구문·확신도 과신 중 어디에서 비롯되는지 정량적으로 증명하기 위해 수행했습니다.",
+    role: "Team Lead, NLP Modeling, Custom Transformer & Ablation Architecture",
     metrics: [
-      { label: "Baseline A (110.6M)", value: "90.30% Val Acc" },
-      { label: "Custom B (4.37M)", value: "83.54% Val Acc" },
-      { label: "Efficiency", value: "25.3× Lighter · 7.3× Faster" },
+      { label: "Baseline A (110.6M)", value: "90.33% Test Acc" },
+      { label: "Custom B (4.37M)", value: "83.24% Test Acc" },
+      { label: "Efficiency", value: "25.3× Lighter · 5.6× Faster" },
     ],
     highlights: [
-      "PyTorch로 Scaled Dot-Product/Multi-Head Attention, 2층 인코더 및 Masked Mean Pooling을 바닥부터 구현해 5에폭(2분 57초) 만에 83.54%(Macro-F1 0.8354) 달성",
-      "`klue/bert-base` 미세 조정(3에폭, 21분 34초, 90.30%) 및 최빈 기준선(50.12%)과 동일 분할·32k 토크나이저 환경에서 공정 비교",
-      "Val 29,999건 길이·구문별 오류 진단으로 장문(33~64토큰) 격차 확대(+5.77%p → +7.89%p), 대조 구문 취약 사례(3,087건), BERT 후반 에폭 과신 패턴 실측",
+      "PyTorch로 Scaled Dot-Product/Multi-Head Attention(H=4), Sinusoidal PE, Pre-LN 2층 인코더 및 Masked Mean Pooling을 직접 구현해 A 대비 4.0% 파라미터·5.6배 짧은 시간으로 Test 83.24%(Macro-F1 0.8324, 일반화 격차 0.26%p) 달성",
+      "한 번에 1개 변수만 바꾼 3종 통제 실험(`E00~E09`): ① 문자 토크나이저(6.8배 경량·잘림률 3배↑ → 79.45%), ② 층 수 L=1/2/4 포화(임베딩 93.7% 편중으로 L=2 83.24% 최적), ③ 데이터 1/24(5k) 축소 시 A−B 격차 +7.09%p → +15.53%p 확대 입증",
+      "Val 29,999건 심층 진단: 순수 대조·역접 접속어(n=4,492) 분리 시 A−B 격차 +6.63%p → +9.11%p 확대, 전체 오답 전수 집계로 BERT 고신뢰(≥0.9) 과신 45.31%(B 15.23%) 규명 및 4-헤드 어텐션 히트맵으로 대조 구문 실패 원인 시각화",
     ],
     problem: {
       discovered:
-        "단순 정확도 숫자 비교만으로는 사전학습 모델과 경량 모델이 한국어 구문에서 왜 다르게 실패하는지 설명하기 어렵습니다.",
+        "단순 정확도 숫자 비교만으로는 사전학습 모델과 경량 모델이 한국어 구문에서 왜 다르게 실패하고, 파라미터가 어디에 병목되는지 설명하기 어렵습니다.",
       painPoint:
-        "토크나이저나 분할 기준이 어긋나면 공정 비교가 깨지고, 분석 도중 Test 데이터가 노출되면 평가 신뢰도가 훼손됩니다.",
+        "토크나이저나 분할 기준이 어긋나면 공정 비교가 깨지고, 광범위 키워드나 예시 몇 건만 발췌하면 대조 문장 취약성·과신 비율이 왜곡될 수 있습니다.",
       value:
-        "변수를 통제한 실험 파이프라인과 세분화된 오류 진단 체계를 세우면, 정확도·자원 트레이드오프를 근거 기반으로 판단할 수 있었습니다.",
+        "SHA-256 격리·파라미터 분해·순수 대조 접속어 분리·전수 오답 신뢰도·어텐션 시각화를 결합해, 실측 수치에 정직하게 맞춘 해석 체계를 완성했습니다.",
     },
     productThinking: {
       targetUser:
-        "정확도와 연산 비용 사이의 트레이드오프를 실측 근거로 판단하려는 ML/NLP 연구자 및 AI 프로덕트 엔지니어",
+        "OTT·영화 플랫폼의 실시간 리뷰 감성 집계에서 높은 정확도(A)와 초경량·저지연(B) 사이의 배포 트레이드오프를 근거 기반으로 결정하려는 ML/AI 엔지니어",
       targetExperience:
-        "실험 번호(`E00~E02`) 자동 집계, 학습 곡선, 길이·구문별 오답 진단으로 실패 원인을 즉시 해석하는 재현 가능한 실험 흐름",
+        "실험 번호(`E00~E09`) 자동 집계, 임베딩/비임베딩 파라미터 분해, 길이·대조 하위 집단 및 4-헤드 어텐션 히트맵으로 모델 약점을 즉시 진단하는 재현 가능한 실험 파이프라인",
       featureCriteria:
-        "Test 49,997건 격리, 동일 32k 토크나이저 통제, Colab T4 30분 내 완주 가능한 `FP16 AMP`·체크포인트 자동 복원을 핵심 기준으로 삼았습니다.",
+        "Test 49,997건 SHA-256 격리(최종 1회 평가), `keep_default_na=False`·7종 텐서 무결성 검증, Colab/로컬 GPU 자동 분기 및 `FP16 AMP` 체크포인트 자동 복원을 핵심 기준으로 삼았습니다.",
     },
     architectureFlow: [
-      { label: "NSMC Cleaning & Split", sublabel: "Train 120K / Val 30K / Test 50K 격리" },
-      { label: "Controlled Tokenizer", sublabel: "동일 32k 서브워드 · MAX_LEN=64" },
-      { label: "Track A vs Track B", sublabel: "klue/bert-base vs 2-Layer Custom" },
-      { label: "FP16 AMP & Checkpoints", sublabel: "안전 마스킹 · 에폭 자동 복원" },
-      { label: "Subgroup Diagnostics", sublabel: "길이·대조 구문·확신도 오류 분석" },
+      { label: "NSMC Cleaning & SHA-256", sublabel: "Train 120K / Val 30K / Test 50K 격리" },
+      { label: "Controlled Tokenizer", sublabel: "Subword 32k vs Character 2.87k" },
+      { label: "Track A vs Track B", sublabel: "klue/bert-base vs Pre-LN Custom" },
+      { label: "3-Way Ablation (E00~E09)", sublabel: "토큰화 · 층 수(L=1/2/4) · 규모(5k/20k)" },
+      { label: "Diagnostics & Attention", sublabel: "순수 대조 · 과신 전수 · 4-헤드 히트맵" },
     ],
     architecture: [
       {
-        layer: "Data Pipeline",
-        title: "NSMC Cleaning, Stratified Split & Test Isolation",
+        layer: "Data Integrity",
+        title: "NSMC Cleaning, Duplicate Audit & SHA-256 Test Isolation",
         detail:
-          "결측·공백 정제(학습 149,995건), `SEED=42` 8:2 계층 분할, 시험 49,997건 메모리 격리 및 `klue/bert-base` 서브워드 토큰화(`MAX_LEN=64`)",
+          "커밋 `cc0670e8` 고정, `keep_default_na=False`로 빈 문장(8건)만 제거(199,992건), `SEED=42` 8:2 층화 분할, Train–Val 중복 898행(2.99%) 투명 감사, `test_reserved.csv` SHA-256 격리",
       },
       {
         layer: "Track A (Baseline)",
-        title: "`klue/bert-base` Fine-Tuning (110.6M)",
+        title: "`klue/bert-base` Fine-Tuning (110.62M)",
         detail:
-          "`AutoModelForSequenceClassification` `[CLS]` 헤드 전체 미세 조정 (`LR=2e-5`, Warmup 10%, `AMP FP16`, 에폭별 체크포인트 복원)",
+          "12층 인코더(임베딩 22.2% / 비임베딩 77.8%) `[CLS]` 분류 헤드 전체 미세 조정 (`LR=2e-5`, Warmup 10%, EP=3, `AMP FP16` → Test 90.33%)",
       },
       {
         layer: "Track B (Custom)",
-        title: "From-Scratch PyTorch Transformer (4.37M)",
+        title: "From-Scratch PyTorch Pre-LN Transformer (4.37M)",
         detail:
-          "Token + Learnable Positional Embedding → 2층 4헤드 인코더(`d_model=128`, `d_ff=256`, GELU) → Masked Mean Pooling → Linear 분류기",
+          "Token Embedding × √d + Sinusoidal PE → L층(1/2/4) Pre-LN 4-헤드 인코더(`d_model=128`, `d_ff=256`) → Masked Mean Pooling → Linear 분류기 (임베딩 93.7% / 비임베딩 6.3% → Test 83.24%)",
       },
       {
-        layer: "Diagnostics",
-        title: "Learning Curves & Subgroup Error Analysis",
+        layer: "Ablation & Diagnostics",
+        title: "10-Experiment Suite (`E00~E09`) & 4-Head Attention Analysis",
         detail:
-          "실험 번호(`E00~E02`) 자동 집계 표, 학습 곡선 시각화, 토큰 길이 구간별 정확도 및 불일치·공통 오답(1,851건) 정량 진단",
+          "토큰화(`E03`)·깊이(`E04~E05`)·데이터 규모(`E06~E09`) 통제 비교, 길이 5구간·순수 대조 접속어(n=4,492)·전체 오답 신뢰도 전수 집계 및 어텐션 가중치 시각화",
       },
     ],
     decisions: [
       {
-        topic: "토크나이저 통제 및 평가 공정성",
-        considered: "모델별 상이한 토크나이저 선적용",
-        chosen: "기준선 A·팀 모델 B 동일 서브워드 토크나이저(32k) 고정 후 후속 Ablation 분리",
+        topic: "파라미터 분해와 인코더 깊이(L=2) 확정",
+        considered: "인코더 층 수 확장(L=4)을 통한 경량 모델 표현력 강화",
+        chosen: "총 파라미터 대비 임베딩(93.7%)·비임베딩(6.3%) 분해 후 `L=2`를 최적 균형점으로 채택",
         rationale:
-          "입력 변수를 통제해 사전학습 유무와 인코더 깊이의 순수 차이를 검증했고, Custom 파라미터의 93.7%(410만)가 임베딩에 집중된 구조를 확인해 음절 비교(`E03`) 근거를 확보했습니다.",
+          "층을 L=1→4로 4배 늘려도 비임베딩 6% 구간만 변해 총 파라미터 증가가 +9.4%에 그쳤고, 학습 시간은 2.4배 늘어난 반면 Test 정확도는 `L=2(83.24%) ≥ L=1(83.23%) > L=4(83.21%)`로 포화되었습니다.",
       },
       {
-        topic: "문장 표현 풀링 및 혼합 정밀도 학습",
-        considered: "단순 평균 풀링 + FP32 단정밀도 학습",
-        chosen: "Masked Mean Pooling + `torch.amp.autocast(FP16)` + 체크포인트 자동 복원",
+        topic: "수치–가설 정합성 교정 (순수 대조 분리 · 오답 전수 집계)",
+        considered: "부정어(`안/못/없`)가 섞인 광범위 키워드 비교 및 고신뢰 예시 발췌",
+        chosen: "순수 대조·역접 접속어(n=4,492) 별도 분리 + 전체 오답 2,849건 전수 신뢰도 집계",
         rationale:
-          "패딩 토큰 희석을 막기 위해 `attention_mask` 평균 풀링을 적용했고, Colab T4 30분 제한 안에서 전체 파이프라인을 26분 19초 만에 완주했습니다.",
+          "광범위 키워드는 A−B 격차 차이가 없었으나(+6.87 vs +7.06%p) 순수 대조 접속어 분리 시 +6.63%p → +9.11%p(+2.47%p 확대)를 실증했고, BERT 오답 중 45.31%가 신뢰도 ≥0.90 과신임을 왜곡 없이 입증했습니다.",
       },
     ],
     troubleshooting: [
       {
         problem:
-          "Colab T4 `FP16` 혼합 정밀도 학습 시 어텐션 패딩 마스크에 `-1e9`를 대입하면 FP16 범위(±65,504)를 초과해 `NaN`/오버플로우가 발생할 위험",
+          "FP16 혼합 정밀도 학습 시 패딩 마스크에 `-1e9`를 대입하면 FP16 범위(±65,504)를 초과해 `NaN`/오버플로우가 발생할 위험과 Colab GPU 백엔드 할당 제한 발생",
         cause:
-          "FP16 부동소수점은 최댓값이 약 `65,504`로 제한되어 있어 FP32 기준 상수 `-1e9`가 수치 오버플로우를 유발합니다.",
-        considered: "어텐션 연산만 FP32 강제 캐스팅 vs 텐서 `dtype`별 안전한 최솟값 동적 적용",
+          "FP16 상한이 `65,504`로 제한되어 FP32 상수 마스킹이 오버플로우를 유발하며, 10종 전체 실험 연속 실행 시 무료/공유 백엔드 할당이 중단될 수 있습니다.",
+        considered: "FP32 강제 캐스팅 vs `dtype` 안전 마스킹 + Colab/로컬 GPU 자동 분기 및 RNG 체크포인트 복원",
         solution:
-          "`scaled_dot_product_attention` 내부 마스킹에 `torch.finfo(scores.dtype).min`을 적용해 정밀도와 무관하게 패딩 어텐션을 0으로 차단했습니다.",
+          "어텐션 마스킹에 `torch.finfo(scores.dtype).min`과 AMP 기울기 가드를 적용하고, Colab Drive/로컬 자동 분기 구조로 로컬 RTX 4070 Ti SUPER(16GB)에서 `SEED=42` 1회 연속 실행(22분 9초)을 완료했습니다.",
         outcome:
-          "수치 불안정 없이 FP16 혼합 정밀도로 전체 학습 파이프라인을 완주했습니다.",
+          "NaN 발동 0회로 `E00~E09` 및 격리 Test 49,997건 평가를 완주했고, 동일 노트북이 Colab에서도 코드 수정 없이 재현됩니다.",
       },
       {
         problem:
-          "Custom B는 5에폭까지 Val Loss(`0.4321→0.3707`)가 지속 하락하며 장문·대조 구문 표현력 한계가 드러났고, BERT A는 1→3에폭 Val Loss(`0.2455→0.2734`)가 상승하며 오분류에서도 신뢰도 `0.95~0.99`로 과신하는 현상 발견",
+          "중간 진단에서 '장문일수록 B가 절대 하락한다', '광범위 부정어에서 B가 대조에 약하다'는 초기 가설이 실측 숫자와 어긋나는 착시 발견",
         cause:
-          "사전학습 모델은 후반 에폭에서 틀린 샘플에도 극단적 확률을 부여(Miscalibration)하며 Loss가 상승했고, Custom 모델은 파라미터 93.7%가 임베딩에 몰려 문맥 추론 깊이가 부족했습니다.",
-        considered: "단순 정확도 보고 vs 길이·구문·불일치 사례 정량 분리 진단",
+          "길이 61~120자까지 E02 자체 정확도는 오히려 상승(83.51%→85.81%)했고, 광범위 키워드에 단순 부정어(`안/못/없`)가 섞여 순수 역접 구문의 난이도가 희석되었습니다.",
+        considered: "초기 가설 유지 vs 하위 집단 재설계 및 어텐션 가중치 직접 검증",
         solution:
-          "길이 구간별·부정/대조 구문별·불일치/공통 오답(3,087건 / 1,851건) 자동 진단 파이프라인을 구축하고 후속 Ablation 계획을 구체화했습니다.",
+          "길이 해석을 'B 자체 상승 vs A−B 상대 격차 확대(+4.52%p→+10.17%p) 및 121자+ 잘림'으로 교정하고, 순수 대조 접속어 분리(+9.11%p)와 4-헤드 어텐션 시각화로 실패 메커니즘을 확인했습니다.",
         outcome:
-          "정확도 외에 Loss·신뢰도·구문별 취약점을 함께 해석하는 실험 체계로 고도화했습니다.",
+          "'남미 영화에 익숙하지 않겠지만 구성이 알찬 영화다.'에서 B가 `'남미'`(0.22)·`'않'`(0.08)에 묶여 `'알찬'`(0.048)을 놓치는 원인을 시각적으로 증명했습니다.",
       },
     ],
     learningAndNextSteps: {
       learnings: [
-        "모델 평가에서는 Accuracy 하나가 아니라 Val Loss 추이, 오분류 확신도(Calibration), 하위 구간 오류 분포를 함께 봐야 실제 원인이 드러납니다.",
-        "Transformer를 바닥부터 구현하며 `FP16` 수치 범위, 패딩 마스킹, 임베딩 파라미터 비중(`32k × 128`)이 학습에 미치는 영향을 체감했습니다.",
+        "사전학습 모델(A)은 저자원(5k: +15.53%p 우위)과 대조 문맥 해석에서 압도적이지만, 25배 크기와 높은 오답 과신(45.3% ≥0.9)을 동반하므로 실무 자동 제재 등에 단독 적용 시 Calibration이 필수입니다.",
+        "처음부터 학습하는 경량 트랜스포머(B)는 파라미터의 93.7%가 임베딩에 집중되어 있어 단순 층 수 확장보다 적절한 서브워드 토큰화(+3.79%p)와 입력 잘림 억제가 성능을 좌우합니다.",
+        "가설에 숫자를 끼워 맞추기보다 순수 대조 접속어 분리·전수 오답 신뢰도·어텐션 시각화로 정직하게 검증할 때 모델의 진짜 병목이 드러납니다.",
       ],
       limitations: [
-        "중간 연구 단계(`E00~E02`)로 음절 토크나이저(`E03`), 깊이/규모 Ablation(`E04~E09`), 격리된 Test 49,997건 최종 1회 평가가 남아 있습니다.",
+        "공통 오답 1,810건(6.03%) 중 작품 외적 맥락·별점 노이즈 존재, Train–Val 중복 텍스트 898행(2.99%) 및 단일 시드(42) 실행, `MAX_LEN=64` 초과 장문(4.51%) 잘림 손실이 향후 개선 과제로 남습니다.",
       ],
     },
     roadmap: [
       {
-        phase: "Next 01 · Tokenization (E03)",
-        title: "서브워드(32k) vs 음절 단위 토크나이저 비교",
-        detail: "임베딩 비중(93.7%) 희소성이 Custom 모델 성능에 미치는 영향을 정량 비교",
+        phase: "Follow-up 01 · Compact Vocab",
+        title: "도메인 특화 소형 BPE 어휘 사전(V=8k~12k) 구축",
+        detail: "임베딩 93.7% 편중과 저빈도 희소 어휘 문제를 완화해 경량 모델의 파라미터 효율 개선",
       },
       {
-        phase: "Next 02 · Depth & Scale (E04~E09)",
-        title: "인코더 깊이(1·2·4층) 및 데이터 규모(5K·20K·120K) Ablation",
-        detail: "층 수 증가에 따른 대조·장문 정확도와 데이터 축소 시 사전학습 효과 측정",
+        phase: "Follow-up 02 · Calibration",
+        title: "Temperature Scaling 및 Label Smoothing 적용",
+        detail: "기준선 A의 고신뢰 오답 비율(45.31%)을 정확도 손실 없이 보정(ECE 개선)",
       },
       {
-        phase: "Next 03 · Interpretability & Test",
-        title: "어텐션 가중치 시각화 및 격리 Test(49,997건) 최종 평가",
-        detail: "대조·반어 문장 어텐션 히트맵 분석 후 격리 Test 최종 1회 평가로 리포트 마무리",
+        phase: "Follow-up 03 · Context & Seeds",
+        title: "`MAX_LEN=128` 확장 및 다중 시드 분산 검증",
+        detail: "121자+ 장문 잘림 손실 해소 및 다중 시드 기반 통계적 신뢰구간 확보",
       },
     ],
     techStackDetails: [
-      { name: "Python · PyTorch", role: "Scaled Dot-Product/Multi-Head Attention 및 2층 Custom Transformer 직접 구현" },
-      { name: "Hugging Face · `klue/bert-base`", role: "사전학습 한국어 기준선 파인튜닝 및 32k 서브워드 통제 토크나이저" },
-      { name: "FP16 AMP (`torch.amp`)", role: "Colab T4 메모리·시간 제약 내 혼합 정밀도 학습 가속 및 안전 마스킹" },
+      { name: "Python · PyTorch", role: "Scaled Dot-Product/Multi-Head Attention, Sinusoidal PE 및 Pre-LN Custom Transformer 직접 구현" },
+      { name: "Hugging Face · `klue/bert-base`", role: "사전학습 한국어 기준선 파인튜닝 및 32k WordPiece 통제 토크나이저" },
+      { name: "FP16 AMP (`torch.amp`) · CUDA", role: "RTX 4070 Ti SUPER / Colab T4 호환 혼합 정밀도 가속, 안전 마스킹 및 RNG 체크포인트 복원" },
     ],
   },
 
