@@ -440,7 +440,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
   "nsmc-sentiment-lab": {
     participation: "Team Project (Team Lead · NLP 모델링 · Custom Transformer 구현 · 10종 통제 실험)",
     overview:
-      "한국어 영화 리뷰(NSMC 199,992건)에서 사전학습 `klue/bert-base`(1.11억) 미세 조정과 PyTorch로 바닥부터 직접 구현한 경량 Pre-LN Transformer(437만, A의 4.0%)를 10종 통제 실험(`E00~E09`)으로 비교한 연구입니다. Test 49,997건을 SHA-256으로 완전 격리해 최종 1회만 평가했으며, 파라미터 분해·하위 집단·신뢰도·4-헤드 어텐션 시각화로 오류 메커니즘을 규명했습니다.",
+      "한국어 영화 리뷰(NSMC 199,992건)에서 사전학습 `klue/bert-base`(1.11억) 미세 조정과 PyTorch로 바닥부터 직접 구현한 경량 Post-LN Transformer(437만, A의 4.0%)를 10종 통제 실험(`E00~E09`)으로 비교한 연구입니다. Test 49,997건을 SHA-256으로 완전 격리해 최종 1회만 평가했으며, 파라미터 분해·하위 집단·신뢰도·4-헤드 어텐션 시각화로 오류 메커니즘을 규명했습니다.",
     purpose:
       "단순 정확도 경쟁을 넘어, 사전학습 대형 모델과 경량 직접 구현 모델의 성능·효율 격차가 토큰화·인코더 깊이·데이터 규모·대조 구문·확신도 과신 중 어디에서 비롯되는지 정량적으로 증명하기 위해 수행했습니다.",
     role: "Team Lead, NLP Modeling, Custom Transformer & Ablation Architecture",
@@ -450,7 +450,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       { label: "Efficiency", value: "25.3× Lighter · 5.6× Faster" },
     ],
     highlights: [
-      "PyTorch로 Scaled Dot-Product/Multi-Head Attention(H=4), Sinusoidal PE, Pre-LN 2층 인코더 및 Masked Mean Pooling을 직접 구현해 A 대비 4.0% 파라미터·5.6배 짧은 시간으로 Test 83.24%(Macro-F1 0.8324, 일반화 격차 0.26%p) 달성",
+      "PyTorch로 Scaled Dot-Product/Multi-Head Attention(H=4), 학습 가능 위치 임베딩(64×128), Post-LN 2층 인코더 + final LayerNorm 및 Masked Mean Pooling을 직접 구현해 A 대비 4.0% 파라미터·5.6배 짧은 시간으로 Test 83.24%(Macro-F1 0.8324, 일반화 격차 0.26%p) 달성",
       "한 번에 1개 변수만 바꾼 3종 통제 실험(`E00~E09`): ① 문자 토크나이저(6.8배 경량·잘림률 3배↑ → 79.45%), ② 층 수 L=1/2/4 포화(임베딩 93.7% 편중으로 L=2 83.24% 최적), ③ 데이터 1/24(5k) 축소 시 A−B 격차 +7.09%p → +15.53%p 확대 입증",
       "Val 29,999건 심층 진단: 순수 대조·역접 접속어(n=4,492) 분리 시 A−B 격차 +6.63%p → +9.11%p 확대, 전체 오답 전수 집계로 BERT 고신뢰(≥0.9) 과신 45.31%(B 15.23%) 규명 및 4-헤드 어텐션 히트맵으로 대조 구문 실패 원인 시각화",
     ],
@@ -473,7 +473,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
     architectureFlow: [
       { label: "NSMC Cleaning & SHA-256", sublabel: "Train 120K / Val 30K / Test 50K 격리" },
       { label: "Controlled Tokenizer", sublabel: "Subword 32k vs Character 2.87k" },
-      { label: "Track A vs Track B", sublabel: "klue/bert-base vs Pre-LN Custom" },
+      { label: "Track A vs Track B", sublabel: "klue/bert-base vs Post-LN Custom" },
       { label: "3-Way Ablation (E00~E09)", sublabel: "토큰화 · 층 수(L=1/2/4) · 규모(5k/20k)" },
       { label: "Diagnostics & Attention", sublabel: "순수 대조 · 과신 전수 · 4-헤드 히트맵" },
     ],
@@ -492,9 +492,9 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       },
       {
         layer: "Track B (Custom)",
-        title: "From-Scratch PyTorch Pre-LN Transformer (4.37M)",
+        title: "From-Scratch PyTorch Post-LN Transformer (4.37M)",
         detail:
-          "Token Embedding × √d + Sinusoidal PE → L층(1/2/4) Pre-LN 4-헤드 인코더(`d_model=128`, `d_ff=256`) → Masked Mean Pooling → Linear 분류기 (임베딩 93.7% / 비임베딩 6.3% → Test 83.24%)",
+          "Token Embedding + Learned Positional Embedding(64×128) → L층(1/2/4) Post-LN 4-헤드 인코더(`d_model=128`, `d_ff=256`, GELU) → final LayerNorm & Masked Mean Pooling → Linear 분류기 (임베딩 93.7% / 비임베딩 6.3% → Test 83.24%)",
       },
       {
         layer: "Ablation & Diagnostics",
@@ -524,7 +524,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
         problem:
           "FP16 혼합 정밀도 학습 시 패딩 마스크에 `-1e9`를 대입하면 FP16 범위(±65,504)를 초과해 `NaN`/오버플로우가 발생할 위험과 Colab GPU 백엔드 할당 제한 발생",
         cause:
-          "FP16 상한이 `65,504`로 제한되어 FP32 상수 마스킹이 오버플로우를 유발하며, 10종 전체 실험 연속 실행 시 무료/공유 백엔드 할당이 중단될 수 있습니다.",
+          "FP16 상한이 `65,504`로 제한되어 FP32 상수 마스킹이 오버플로우를 유발하며, 10종 전체 실험 연속 실행 시 클라우드 GPU 백엔드 할당이 중단될 수 있습니다.",
         considered: "FP32 강제 캐스팅 vs `dtype` 안전 마스킹 + Colab/로컬 GPU 자동 분기 및 RNG 체크포인트 복원",
         solution:
           "어텐션 마스킹에 `torch.finfo(scores.dtype).min`과 AMP 기울기 가드를 적용하고, Colab Drive/로컬 자동 분기 구조로 로컬 RTX 4070 Ti SUPER(16GB)에서 `SEED=42` 1회 연속 실행(22분 9초)을 완료했습니다.",
@@ -571,7 +571,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       },
     ],
     techStackDetails: [
-      { name: "Python · PyTorch", role: "Scaled Dot-Product/Multi-Head Attention, Sinusoidal PE 및 Pre-LN Custom Transformer 직접 구현" },
+      { name: "Python · PyTorch", role: "Scaled Dot-Product/Multi-Head Attention, Learned PE 및 Post-LN Custom Transformer 직접 구현" },
       { name: "Hugging Face · `klue/bert-base`", role: "사전학습 한국어 기준선 파인튜닝 및 32k WordPiece 통제 토크나이저" },
       { name: "FP16 AMP (`torch.amp`) · CUDA", role: "RTX 4070 Ti SUPER / Colab T4 호환 혼합 정밀도 가속, 안전 마스킹 및 RNG 체크포인트 복원" },
     ],
