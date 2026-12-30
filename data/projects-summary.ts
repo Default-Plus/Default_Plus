@@ -55,21 +55,21 @@ export const PROJECTS_SUMMARY: ProjectSummary[] = [
     accent: "blue",
     year: "2026",
     description:
-      "결제 직후 3초 만에 한 줄로 기록하는 Local-First 개인 가계부 PWA (자연어 파서 · 소비 캘린더 · 커스텀 SVG 차트)",
+      "결제 직후 3초 만에 한 줄로 기록하는 Local-First 개인 가계부 PWA (자연어 파서 · Google Drive 동기화 · 고정비 자동 반영 · 월간 리포트)",
     problemSummary:
       "카테고리·날짜·금액을 여러 단계로 선택해야 하는 기존 가계부의 입력 마찰로 기록이 중단되는 문제",
     focusAreas: [
       "Natural Language Input",
+      "Local-First Cloud Sync",
       "Data Modeling",
-      "Business Logic",
-      "Financial Data Visualization",
+      "Financial Reporting",
     ],
     techStack: [
       "Next.js 15",
       "TypeScript",
       "Tailwind CSS",
       "Dexie.js",
-      "IndexedDB",
+      "Google Drive API",
       "PWA",
     ],
     githubUrl: "https://github.com/Default-Plus/sem-ledger",

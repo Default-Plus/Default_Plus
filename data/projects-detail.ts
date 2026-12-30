@@ -167,143 +167,143 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
   },
 
   "sem-ledger": {
-    participation: "Solo Project (기획 · 디자인 · 개발 · 배포)",
+    participation: "Solo Project (기획 · 디자인 · 개발 · 테스트 · 배포)",
     overview:
-      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서와 IndexedDB(`StorageAdapter`)를 결합한 Local-First 가계부 PWA입니다. 모바일 3초 기록과 데스크탑 월간 소비 분석을 159 kB 경량 번들로 완결했습니다.",
+      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서, IndexedDB + Google Drive `appDataFolder` LWW 동기화, 고정비·구독 자동 반복, 4종 월간 재무 리포트(PDF·PNG·CSV·Markdown)를 178 kB 경량 번들로 완결한 Local-First 가계부 PWA입니다.",
     purpose:
-      "결제 직후 한 줄만 적으면 날짜·금액·카테고리가 구조화된 데이터로 즉시 변환되고, 로그인이나 서버 지연 없이 소비 흐름을 파악할 수 있게 만들기 위해 제작했습니다.",
-    role: "Product Design, Data Modeling & Frontend Architecture",
+      "결제 직후 한 줄만 적으면 날짜·금액·카테고리가 구조화된 데이터로 즉시 변환되고, 중앙 DB 서버 비용 없이 멀티 디바이스 동기화와 월말 결산 보고서까지 스스로 완결할 수 있게 만들기 위해 제작했습니다.",
+    role: "Product Design, Brand Identity, Sync Engine & Frontend Architecture",
     metrics: [
-      { label: "Quick Parser", value: "0ms Client Rule Engine" },
-      { label: "Storage Layer", value: "IndexedDB + Adapter Pattern" },
-      { label: "Bundle Size", value: "159 kB First Load JS" },
+      { label: "Quick Parser", value: "0ms Engine + ?q= Deep Link" },
+      { label: "Cloud Sync", value: "Google Drive AppData (LWW)" },
+      { label: "Report Export", value: "A4 PDF · PNG · CSV · MD" },
     ],
     highlights: [
-      '"어제 초밥 1.8만", "+18.5만 급여", "#모임 선물 3만" 등 한국어 구어체·단위·상대 날짜를 0ms로 분해하는 클라이언트 규칙 파서 구현',
-      "`StorageAdapter` 인터페이스로 추상화한 Dexie(IndexedDB) 저장소 및 JSON 백업/복원·UTF-8 BOM CSV 내보내기 지원",
-      "외부 차트 라이브러리 없는 커스텀 SVG 일별 막대·카테고리 도넛 차트, 월간 소비 캘린더(무지출 데이) 및 SVG 아이콘 직접 제작",
+      '"어제 초밥 1.8만", "+18만5천 급여", "#모임 선물 3만" 등 구어체·복합 단위·연말연초 연도 경계를 0ms로 파싱하고 `?q=` URL 딥링크·빈도 기반 스마트 추천 칩·커스텀 카테고리 CRUD를 지원하는 3초 입력 바 구현',
+      "IndexedDB(Dexie)와 Google Drive API v3(`appDataFolder`) 간 항목별 `updatedAt` LWW 병합·90일 삭제 Tombstone·샘플 데이터 보호 동기화 및 고정비·구독 자동 반복(결정적 ID 중복 차단) 엔진 구축",
+      "외부 차트·PDF 라이브러리 없이 커스텀 SVG 차트, 토스형 월간 소비 캘린더, A4 PDF·HTML5 Canvas 1080×1350 요약 카드 PNG·월별 CSV·마크다운 리포트와 핵심 로직 단위 테스트(`node --test` 12건) 구축",
     ],
     problem: {
       discovered:
-        "가계부 기록이 중단되는 가장 큰 이유는 분석 부족이 아니라, 결제 직후 여러 입력 칸을 오가야 하는 마찰이었습니다.",
+        "가계부 기록이 중단되는 가장 큰 이유는 분석 부족이 아니라, 결제 직후 여러 입력 칸을 오가야 하는 마찰과 매달 반복되는 고정비 수동 기입이었습니다.",
       painPoint:
-        "외부 LLM API 파싱은 1~2초 지연·오프라인 불가·비용 문제가 따랐고, 개인 금융 데이터를 외부 서버에 맡기는 부담도 컸습니다.",
+        "외부 LLM API 파싱은 1~2초 지연·오프라인 불가·비용 문제가 따랐고, 개인 금융 데이터를 외부 중앙 DB 서버에 맡기는 부담도 컸습니다.",
       value:
-        "도메인 규칙이 뚜렷한 가계부 입력을 0ms 클라이언트 파서 + 실시간 프리뷰 칩으로 풀면 속도와 정확도를 함께 잡을 수 있었습니다.",
+        "도메인 규칙이 뚜렷한 가계부 입력을 0ms 클라이언트 파서 + 개인 Google Drive `appDataFolder` LWW 병합으로 풀면 속도·프라이버시·멀티 디바이스 일관성을 함께 잡을 수 있었습니다.",
     },
     productThinking: {
       targetUser:
-        "결제 직후 몇 초 안에 소비를 남기고, 로그인·구독 부담 없이 월별 예산과 지출 패턴을 보려는 개인 사용자",
+        "결제 직후 몇 초 안에 소비를 남기고, 서버 구독 부담 없이 폰·PC 동기화와 월말 재무 결산 리포트를 확인하려는 개인 사용자",
       targetExperience:
-        "한 줄 입력 → 실시간 파싱 칩 확인/원탭 보정 → 즉시 저장 → 캘린더·SVG 차트 반영으로 이어지는 끊김 없는 루프",
+        "한 줄 입력(또는 `?q=` 루틴) → 실시간 파싱 칩 확인 → 3초 자동 Drive 동기화 → 캘린더·SVG 차트·월간 리포트 내보내기로 이어지는 끊김 없는 루프",
       featureCriteria:
-        "3초 입력 정확도와 월간 가시성(예산 진척률·하루 가용액·무지출 데이)을 최우선으로 두고, 금융사 스크래핑 대신 JSON/CSV 데이터 소유권을 택했습니다.",
+        "3초 입력 정확도, 예정 고정비를 반영한 실질 하루 권장 예산, 월간 보고서 내보내기(PDF·PNG·CSV·MD)에 집중하고 무거운 외부 차트/PDF 의존성을 배제했습니다.",
     },
     architectureFlow: [
-      { label: "One-Line Input", sublabel: '"어제 초밥 1.8만"' },
-      { label: "0ms NL Rule Engine", sublabel: "날짜 → 금액 → 카테고리 추출" },
-      { label: "StorageAdapter", sublabel: "UI와 영속 계층 인터페이스 분리" },
-      { label: "Dexie.js (IndexedDB)", sublabel: "오프라인 CRUD · JSON/CSV 내보내기" },
-      { label: "Custom SVG & Calendar", sublabel: "일별 막대 · 도넛 차트 · 무지출 집계" },
+      { label: "One-Line / ?q= Input", sublabel: '"어제 초밥 1.8만" · 스마트 칩' },
+      { label: "0ms NL Rule Engine", sublabel: "연도 경계 검증 → 금액 → 커스텀 카테고리" },
+      { label: "StorageAdapter", sublabel: "IndexedDB + 고정비 자동 기입" },
+      { label: "Drive AppData Sync", sublabel: "LWW 병합 · 90일 Tombstone · 3s 디바운스" },
+      { label: "Charts & 4-Format Report", sublabel: "SVG · 캘린더 · A4 PDF · PNG · CSV · MD" },
     ],
     architecture: [
       {
-        layer: "Quick Parser",
-        title: "Zero-Latency Korean NL Rule Engine",
+        layer: "Quick Parser & UX",
+        title: "0ms Korean NL Engine + Smart Chips & `?q=` Deep Link",
         detail:
-          "날짜 토큰(오늘/어제/MM월 DD일) 선추출 → 복합 금액 단위(`1.8만`·`18만5천`) 파싱 → 키워드·해시태그 기반 카테고리/수입·지출 자동 추론",
+          "연도 경계(180일 역보정)·달력 유효성 선검증 → 복합 금액 단위(`1.8만`·`18만5천`) 파싱 → 커스텀 카테고리 키워드·해시태그 추론 및 모바일 루틴용 URL 프리필 지원",
       },
       {
-        layer: "Storage Abstraction",
-        title: "`StorageAdapter` → IndexedDB (Dexie.js)",
+        layer: "Storage & Cloud Sync",
+        title: "Dexie (IndexedDB) + Google Drive AppData LWW Merge",
         detail:
-          "UI와 영속 계층을 인터페이스로 분리해 무비용 오프라인 동작과 향후 클라우드 어댑터 교체에 대비",
+          "`StorageAdapter` 추상화 위에 3초 디바운스 자동 동기화, `deletedIds` Tombstone 전파, 고정비 결정적 ID(`rec_rule_YYYY-MM`) 중복 차단 결합",
       },
       {
-        layer: "Analytics & Calendar",
-        title: "Custom SVG Charts & Monthly Calendar",
+        layer: "Analytics & Report",
+        title: "Custom SVG Charts, Calendar & 4-Format Monthly Export",
         detail:
-          "월 예산 진척률·하루 권장 가용액, 클릭 필터링 연동 일별 지출 추이·도넛 차트 및 날짜별 소비 캘린더 제공",
+          "남은 예정 고정비 차감 하루 권장 예산, 클릭 필터링 차트·소비 캘린더, A4 `@media print` PDF·Canvas 1080×1350 PNG·월별 CSV·마크다운 리포트 제공",
       },
       {
-        layer: "PWA & Theme",
-        title: "Offline Service Worker & Anti-FOUC Dark UI",
+        layer: "PWA & Quality",
+        title: "Native Installable PWA + Core Unit Test Suite",
         detail:
-          "홈 화면 설치용 Web App Manifest·서비스 워커 및 하이드레이션 깜빡임 없는 다크/라이트 테마 구성",
+          "192/512/maskable PNG 아이콘과 `beforeinstallprompt` 네이티브 앱 설치, 파서·병합·고정비·리포트 핵심 단위 테스트(`npm test`) 구축",
       },
     ],
     decisions: [
       {
         topic: "자연어 입력 파싱 방식",
         considered: "LLM API 호출 기반 텍스트 분류",
-        chosen: "클라이언트 정규식·키워드 점수 기반 규칙 엔진",
+        chosen: "클라이언트 정규식·키워드 점수 기반 규칙 엔진 + 커스텀 키워드 편집",
         rationale:
-          "3초 기록 UX에서는 네트워크 지연과 오프라인 제약이 가장 큰 병목이므로, 0ms 파싱 + 실시간 프리뷰 칩 보정 조합이 더 합리적이었습니다.",
+          "3초 기록 UX에서는 네트워크 지연과 오프라인 제약이 가장 큰 병목이므로, 0ms 파싱 + 사용자 커스텀 키워드 확장 + 실시간 프리뷰 칩 보정 조합이 더 합리적이었습니다.",
       },
       {
-        topic: "초기 데이터 저장 전략",
-        considered: "초기부터 인증·중앙 DB 서버(Supabase 등) 연동",
-        chosen: "Local-First IndexedDB + `StorageAdapter` 추상화 + JSON 백업",
+        topic: "멀티 디바이스 동기화 백엔드",
+        considered: "별도 중앙 DB 서버(Supabase 등) 및 자체 인증 구축",
+        chosen: "Local-First IndexedDB + Google Drive API v3 (`appDataFolder`) LWW 병합",
         rationale:
-          "로그인 마찰 없이 즉시 실행 가능한 완성도를 우선하고, 저장 계층을 어댑터로 격리해 추후 클라우드 동기화 확장에 대비했습니다.",
+          "민감한 금융 데이터의 소유권을 본인 구글 드라이브 숨김 폴더에 두고, 서버 유지 비용과 무료 티어 일시정지 리스크 없이 오프라인 즉시성과 멀티 디바이스 동기화를 함께 확보했습니다.",
       },
     ],
     troubleshooting: [
       {
         problem:
-          '"GS25 생수 1200"이나 "11/24 넷플릭스 13500"처럼 브랜드명·날짜에 포함된 숫자가 금액으로 오인식되는 엣지 케이스',
+          '연초에 "12/28 초밥 1.8만" 입력 시 미래 연도로 파싱되거나 "2/30"이 3월로 오버플로우되고, "GS25 생수 1200"의 브랜드 숫자가 금액 후보에 섞이는 엣지 케이스',
         cause:
-          "단순 숫자 패턴 매칭을 먼저 적용하면 날짜 토큰(`11/24`)이나 문자열과 결합된 숫자(`GS25`)가 금액 후보로 추출됩니다.",
-        considered: "단일 정규식 확장 vs 단계별 토큰 분리 및 단위 우선순위 파이프라인",
+          "단순 숫자 매칭과 JS `Date` 자동 보정 특성 때문에 유효하지 않은 날짜나 공백 없는 브랜드 숫자가 오인식되었습니다.",
+        considered: "느슨한 단일 정규식 vs 단계별 날짜 역검증·연도 경계 보정 및 단위 우선순위 파이프라인",
         solution:
-          "날짜 표현식을 금액 파싱 전에 선제 추출·제거하고, 공백 경계 독립 토큰과 단위 우선순위(복합 만/천 → 단일 단위 → 원/부호 포함 숫자)로 분리했습니다.",
+          "날짜 토큰을 금액 파싱 전에 선제 추출하며 180일 미래 연도 역보정 및 `getMonth()/getDate()` 유효성 역검증을 적용하고, `node --test` 단위 테스트로 고정했습니다.",
         outcome:
-          "혼합 숫자 입력에서도 날짜·브랜드명·금액을 정확히 분리해 3초 입력 신뢰도를 확보했습니다.",
+          "혼합 숫자·연말연초 입력에서도 오분류를 차단하고 12개 핵심 회귀 테스트가 100ms 이내에 통과하는 신뢰도를 확보했습니다.",
       },
       {
         problem:
-          "Next.js 프로덕션 빌드 시 외부 Google Fonts 다운로드 의존성으로 오프라인·제한 네트워크 환경에서 빌드가 실패하는 문제",
+          "Chrome/안드로이드에서 SVG 아이콘만 등록된 manifest가 네이티브 ‘앱 설치’ 대신 ‘바로가기 추가’로만 동작하고, 오프라인 신규 기기 샘플 데이터가 Drive 실데이터와 섞일 위험",
         cause:
-          "빌드 타임에 외부 폰트 서버에 접근해야 하는 구성이 제한된 네트워크 환경에서 타임아웃을 유발했습니다.",
-        considered: "빌드 환경 네트워크 강제 의존 vs 오프라인 안전 폰트 스택 및 `tabular-nums` 정렬 전환",
+          "Chromium PWA 설치 조건은 192·512px 래스터 PNG 아이콘을 필수로 요구하며, 단순 합집합 병합 시 미수정 초기 샘플 ID가 원격으로 업로드됩니다.",
+        considered: "안내 문구만 표시 vs 192/512/maskable PNG 생성·`beforeinstallprompt` 연동 및 샘플 플래그 방어 병합",
         solution:
-          "오프라인 안전 Pretendard + 시스템 폰트 폴백과 CSS `tabular-nums` 정렬로 전환했습니다.",
+          "AD3 디자인 기반 PNG 4종과 네이티브 앱 설치 버튼을 추가하고, `mergeSyncSnapshots`에서 미수정 샘플 전용 로컬 스냅샷 감지 시 원격 실데이터를 우선 채택하도록 방어했습니다.",
         outcome:
-          "네트워크 제약과 무관한 빌드 재현성과 금액 열의 고정폭 정렬 가독성을 함께 확보했습니다.",
+          "PC·모바일에서 네이티브 앱 설치 팝업이 정상 동작하며, 새 기기 첫 연동 시 데이터 오염 없이 안전하게 동기화됩니다.",
       },
     ],
     learningAndNextSteps: {
       learnings: [
-        "지연 민감도와 도메인 규칙이 명확한 입력 UX에서는 LLM보다 결정론적 규칙 엔진 + 빠른 오버라이드 UI가 더 나은 제품 경험을 만듭니다.",
-        "초기부터 저장 계층을 `StorageAdapter`로 분리하면 로컬 MVP 속도와 향후 백엔드 확장성 사이의 트레이드오프를 줄일 수 있습니다.",
+        "지연 민감도와 도메인 규칙이 명확한 입력 UX에서는 LLM보다 결정론적 규칙 엔진 + 단위 테스트 + 빠른 오버라이드 UI가 더 안정적인 제품 경험을 만듭니다.",
+        "다중 기기 오프라인 병합에서는 LWW 타임스탬프뿐 아니라 삭제 Tombstone, 결정적 고정비 ID, 초기 샘플 오염 방어 같은 경계 조건 설계가 실사용 신뢰도를 결정합니다.",
       ],
       limitations: [
-        "규칙 기반 파서는 사전에 없는 신조어나 문맥 의존적 가맹점명 분류에서 사용자 칩 보정에 의존합니다.",
-        "단일 기기 IndexedDB 저장이므로 멀티 디바이스 실시간 동기화는 추후 어댑터 확장이 필요합니다.",
+        "웹 GIS Implicit 토큰 특성상 약 1시간 후 또는 PWA 재실행 시 1클릭 재연결이 필요합니다.",
+        "현재는 현금흐름 단위 관리에 집중해 신용카드 익월 결제 예정액 분리 등 복식 계좌 모델은 미포함 상태입니다.",
       ],
     },
     roadmap: [
       {
-        phase: "Next 01 · Sync",
-        title: "멀티 디바이스 클라우드 동기화 (`StorageAdapter` 확장)",
-        detail: "Google Drive `appDataFolder` 또는 백엔드 DB 어댑터를 연결해 PC·모바일 동기화 지원",
+        phase: "Next 01 · Auth UX",
+        title: "Refresh Token 기반 무중단 백그라운드 동기화",
+        detail: "Next.js Route Handler + HttpOnly 암호화 쿠키 기반 OAuth Code 플로우로 1시간 재연결 마찰 제거",
       },
       {
-        phase: "Next 02 · Automation",
-        title: "고정비·정기 구독 자동 반복 등록",
-        detail: "매월 반복 지출 예정일 관리 및 월 예산 가용액(Safe-to-Spend) 사전 차감 추가",
+        phase: "Next 02 · Budgeting",
+        title: "카테고리별 세부 예산 한도 & 연간 추이 차트",
+        detail: "주요 카테고리별 월 상한선 경고 및 6개월·12개월 수입·지출·저축률 추이 시각화 추가",
       },
       {
-        phase: "Next 03 · Mobile Frictionless",
-        title: "안드로이드 루틴·단축어 원탭 입력 연동",
-        detail: "결제 알림 발생 시 URL 쿼리 파라미터로 금액·가맹점을 PWA 입력창에 자동 프리필",
+        phase: "Next 03 · Accounts",
+        title: "결제수단(체크·신용카드/계좌) 분리 관리",
+        detail: "신용카드 익월 결제 예정액과 실시간 출금을 분리 집계해 실질 가용 현금흐름 정밀도 강화",
       },
     ],
     techStackDetails: [
-      { name: "Next.js 15 · TypeScript", role: "App Router 정적 프리렌더링, 자연어 파서 및 금융 도메인 타입 모델링" },
-      { name: "Dexie.js · IndexedDB", role: "`StorageAdapter` 구현체로 오프라인 거래 CRUD 및 백업/복원 처리" },
-      { name: "Custom SVG · Tailwind CSS", role: "차트 라이브러리 없이 일별 막대·도넛 차트와 `tabular-nums` 금융 UI 구현" },
-      { name: "PWA · Service Worker", role: "모바일 홈 화면 설치, 오프라인 실행 및 Anti-FOUC 다크/라이트 테마 제공" },
+      { name: "Next.js 15 · TypeScript", role: "App Router 정적 프리렌더링, 자연어 파서, 고정비·리포트 엔진 및 단위 테스트" },
+      { name: "Dexie.js · Google Drive API v3", role: "`StorageAdapter` 로컬 영속화 + `appDataFolder` LWW·Tombstone 멀티 디바이스 동기화" },
+      { name: "Custom SVG · HTML5 Canvas", role: "외부 라이브러리 없는 일별/도넛 차트, 소비 캘린더, 1080×1350 PNG 요약 카드·A4 PDF 리포트" },
+      { name: "PWA · Service Worker", role: "192/512/maskable PNG 네이티브 앱 설치, 오프라인 폴백 및 `?q=` 모바일 딥링크 지원" },
     ],
   },
 
