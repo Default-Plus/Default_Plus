@@ -169,7 +169,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
   "sem-ledger": {
     participation: "Solo Project (기획 · 디자인 · 개발 · 테스트 · 배포)",
     overview:
-      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서, IndexedDB + Google Drive `appDataFolder` LWW 동기화(AES-256-GCM HttpOnly 쿠키 기반 Refresh Token 무중단 자동 갱신), 고정비·구독 자동 반복, 벡터 차트 기반 4종 월간 재무 리포트(A4 PDF·PNG·CSV·Markdown)를 181 kB 경량 번들로 완결한 Local-First 가계부 PWA입니다.",
+      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서, HCI·인간공학 근거 기반 달력 메인 UI(데스크톱 1+3 벤토·7:5 스플릿, 모바일 하단 엄지 독, 4종 솔리드 매트 색감 프리셋), Google Drive `appDataFolder` Refresh Token 무중단 LWW 동기화, 벡터 차트 기반 4종 월간 재무 리포트(A4 PDF·PNG·CSV·Markdown)를 182 kB 경량 번들로 완결한 Local-First 가계부 PWA입니다.",
     purpose:
       "결제 직후 한 줄만 적으면 날짜·금액·카테고리가 구조화된 데이터로 즉시 변환되고, 중앙 DB 서버 비용 없이 멀티 디바이스 동기화와 월말 결산 보고서까지 스스로 완결할 수 있게 만들기 위해 제작했습니다.",
     role: "Product Design, Brand Identity, Sync Engine & Frontend Architecture",
@@ -179,9 +179,9 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       { label: "Report Export", value: "A4 PDF · PNG · CSV · MD" },
     ],
     highlights: [
-      '"어제 초밥 1.8만", "+18만5천 급여", "#모임 선물 3만" 등 구어체·복합 단위·연말연초 연도 경계를 0ms로 파싱하고 `?q=` URL 딥링크·빈도 기반 스마트 추천 칩·커스텀 카테고리 CRUD를 지원하는 3초 입력 바 구현',
-      "IndexedDB(Dexie)와 Google Drive API v3(`appDataFolder`) 간 항목별 `updatedAt` LWW 병합·90일 삭제 Tombstone·샘플 데이터 보호 동기화 및 Next.js Route Handler + AES-256-GCM HttpOnly 쿠키 기반 Refresh Token 무중단 자동 갱신 구축",
-      "외부 차트·PDF 라이브러리 없이 커스텀 SVG 차트, 반응형 토스형 소비 캘린더, 고정비 자동 반복, 벡터 SVG 일별 막대 차트·AD3 브랜드 헤더·5종 결산 인사이트를 담은 A4 PDF·Canvas 1080×1350 PNG·CSV·마크다운 리포트 및 핵심 단위 테스트(`node --test` 15건) 구축",
+      '"어제 초밥 1.8만", "+18만5천 급여", "#모임 선물 3만" 등 구어체·복합 단위·연말연초 연도 경계를 0ms로 파싱하고 `?q=` 딥링크·선택 날짜 자동 연동·모바일 하단 48dp 고정 엄지 독(Hoober 엄지 75% · 피츠의 법칙)을 구현',
+      "IndexedDB(Dexie)와 Google Drive API v3(`appDataFolder`) 간 LWW·90일 Tombstone 병합 및 Next.js Route Handler + AES-256-GCM 암호화 HttpOnly 쿠키 기반 Refresh Token 무중단 자동 갱신 구축",
+      "CSS 시맨틱 토큰(`--sem-*`) 4종 솔리드 매트 프리셋(다크/라이트 8조합 · FOUC 0%), 무잘림 달력 금액 포맷터(`10만`·`6.8만`), 벡터 SVG 일별 차트·시간순 거래 표를 담은 A4 PDF·Canvas PNG·CSV·MD 리포트 및 핵심 단위 테스트(`node --test` 16건) 구축",
     ],
     problem: {
       discovered:
@@ -221,15 +221,15 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       },
       {
         layer: "Analytics & Report",
-        title: "Custom SVG Charts, Calendar & 4-Format Monthly Export",
+        title: "Calendar-First 7:5 Split, 4 Matte Palettes & 4-Format Export",
         detail:
-          "남은 예정 고정비 차감 하루 권장 예산, 클릭 필터링 차트·모바일 축약 표기 소비 캘린더, 인라인 SVG 막대 차트·5종 소비 패턴 인사이트를 포함한 A4 `@media print` PDF·Canvas 1080×1350 PNG·월별 CSV·마크다운 리포트 제공",
+          "1+3 비대칭 요약·7:5 스플릿 달력/인스펙터(내역↔분석 점진적 공개), 무잘림 달력 포맷터(`formatCalendarAmount`), 4종 솔리드 매트 색감 프리셋(`--sem-*`), 시간순 거래 내역·인라인 SVG 차트·5종 인사이트가 담긴 A4 PDF·Canvas PNG·CSV·MD 리포트 제공",
       },
       {
         layer: "PWA & Quality",
-        title: "Native Installable PWA + Core Unit Test Suite",
+        title: "Native Installable PWA + Core Unit Test Suite (16 Tests)",
         detail:
-          "192/512/maskable PNG 아이콘과 `beforeinstallprompt` 네이티브 앱 설치, 파서·병합·고정비·리포트 핵심 단위 테스트(`npm test`) 구축",
+          "192/512/maskable PNG 아이콘과 `beforeinstallprompt` 네이티브 앱 설치, `/api/*` SW 우회, 파서·병합·고정비·리포트·암호화 쿠키·무잘림 달력 포맷터 단위 테스트(`npm test`) 구축",
       },
     ],
     decisions: [
@@ -247,6 +247,13 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
         rationale:
           "민감한 금융 데이터의 소유권을 본인 구글 드라이브 숨김 폴더에 두고, 서버 유지 비용과 무료 티어 일시정지 리스크 없이 오프라인 즉시성과 멀티 디바이스 동기화를 함께 확보했습니다.",
       },
+      {
+        topic: "HCI · 인간공학 근거 기반 레이아웃 및 색감 시스템",
+        considered: "균등 4카드 + 상단 입력바 중심의 기존 세로 나열 대시보드",
+        chosen: "PC 1+3 비대칭 벤토·7:5 달력 스플릿 / 모바일 하단 엄지 독 + 4종 솔리드 매트 토큰",
+        rationale:
+          "Hoober 엄지 75% 연구·피츠의 법칙(모바일 하단 입력), NN/g 전주의적 아이콘·4청크 원칙(1+3 요약), Hick 법칙(2차 차트 점진적 공개)을 반영해 PC와 모바일 각각의 조작 마찰과 인지 부하를 최소화했습니다.",
+      },
     ],
     troubleshooting: [
       {
@@ -258,7 +265,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
         solution:
           "날짜 토큰을 금액 파싱 전에 선제 추출하며 180일 미래 연도 역보정 및 `getMonth()/getDate()` 유효성 역검증을 적용하고, `node --test` 단위 테스트로 고정했습니다.",
         outcome:
-          "혼합 숫자·연말연초·동점 키워드 입력에서도 오분류를 차단하고 15개 핵심 회귀 테스트(암호화 쿠키·CSRF 포함)가 120ms 이내에 통과하는 신뢰도를 확보했습니다.",
+          "혼합 숫자·연말연초·동점 키워드 입력과 좁은 모바일 7열 달력 말줄임(`10.1...`)을 원천 차단하고, 16개 핵심 회귀 테스트(암호화 쿠키·CSRF·달력 포맷터 포함)가 130ms 이내에 통과하는 신뢰도를 확보했습니다.",
       },
       {
         problem:
@@ -284,14 +291,14 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
     },
     roadmap: [
       {
-        phase: "Next 01 · Editorial Polish",
-        title: "에디토리얼 뉴트럴 리디자인 & 마이크로 인터랙션 고도화",
-        detail: "비대칭 요약 스트립과 절제된 뉴트럴 잉크 톤으로 브랜드 완성도 강화",
+        phase: "Next 01 · Budgeting",
+        title: "카테고리별 세부 예산 한도 & 초과 알림",
+        detail: "주요 변동비 카테고리(식비·카페·쇼핑)별 월 상한선 설정 및 진행률 시각화 추가",
       },
       {
-        phase: "Next 02 · Budgeting",
-        title: "카테고리별 세부 예산 한도 & 연간 추이 차트",
-        detail: "주요 카테고리별 월 상한선 경고 및 6개월·12개월 수입·지출·저축률 추이 시각화 추가",
+        phase: "Next 02 · Trends",
+        title: "6개월·12개월 연간 현금흐름 추이 차트",
+        detail: "월별 수입·지출·순저축률 장기 추세를 한눈에 비교하는 연간 결산 뷰 확장",
       },
       {
         phase: "Next 03 · Accounts",
@@ -300,10 +307,10 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
       },
     ],
     techStackDetails: [
-      { name: "Next.js 15 · TypeScript", role: "App Router 정적 프리렌더링, 자연어 파서, 고정비·리포트 엔진 및 단위 테스트" },
-      { name: "Dexie.js · Google Drive API v3", role: "`StorageAdapter` 로컬 영속화 + `appDataFolder` LWW·Tombstone 멀티 디바이스 동기화" },
-      { name: "Custom SVG · HTML5 Canvas", role: "외부 라이브러리 없는 일별/도넛 차트, 소비 캘린더, 1080×1350 PNG 요약 카드·A4 PDF 리포트" },
-      { name: "PWA · Service Worker", role: "192/512/maskable PNG 네이티브 앱 설치, 오프라인 폴백 및 `?q=` 모바일 딥링크 지원" },
+      { name: "Next.js 15 · TypeScript", role: "App Router, OAuth Route Handlers, 자연어 파서, 고정비·리포트 엔진 및 단위 테스트 16건" },
+      { name: "Dexie.js · Google Drive API v3", role: "`StorageAdapter` 로컬 영속화 + AES-256-GCM Refresh Token 자동 갱신 및 LWW·Tombstone 동기화" },
+      { name: "CSS Semantic Tokens · SVG · Canvas", role: "4종 솔리드 매트 팔레트(8조합), 커스텀 SVG 차트, 무잘림 달력, 1080×1350 PNG·A4 벡터 PDF 리포트" },
+      { name: "PWA · Service Worker", role: "192/512/maskable PNG 네이티브 설치, 모바일 하단 엄지 독, 오프라인 폴백 및 `?q=` 딥링크" },
     ],
   },
 

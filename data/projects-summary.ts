@@ -55,13 +55,13 @@ export const PROJECTS_SUMMARY: ProjectSummary[] = [
     accent: "blue",
     year: "2026",
     description:
-      "결제 직후 3초 만에 한 줄로 기록하는 Local-First 개인 가계부 PWA (자연어 파서 · Google Drive 동기화 · 고정비 자동 반영 · 월간 리포트)",
+      "결제 직후 3초 만에 한 줄로 기록하는 Local-First 달력 메인 개인 가계부 PWA (자연어 파서 · Google Drive 무중단 동기화 · 4종 색감 프리셋 · 월간 리포트)",
     problemSummary:
-      "카테고리·날짜·금액을 여러 단계로 선택해야 하는 기존 가계부의 입력 마찰로 기록이 중단되는 문제",
+      "카테고리·날짜·금액을 여러 단계로 선택해야 하는 입력 마찰과, 모바일 한 손 조작 및 좁은 달력 시인성 한계로 기록이 중단되는 문제",
     focusAreas: [
       "Natural Language Input",
+      "HCI & Mobile Ergonomics",
       "Local-First Cloud Sync",
-      "Data Modeling",
       "Financial Reporting",
     ],
     techStack: [
