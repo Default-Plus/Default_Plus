@@ -169,7 +169,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
   "sem-ledger": {
     participation: "Solo Project (기획 · 디자인 · 개발 · 테스트 · 배포)",
     overview:
-      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서, IndexedDB + Google Drive `appDataFolder` LWW 동기화, 고정비·구독 자동 반복, 4종 월간 재무 리포트(PDF·PNG·CSV·Markdown)를 178 kB 경량 번들로 완결한 Local-First 가계부 PWA입니다.",
+      "외부 LLM 없이 0ms로 동작하는 한국어 자연어 규칙 파서, IndexedDB + Google Drive `appDataFolder` LWW 동기화, 고정비·구독 자동 반복, 벡터 차트 기반 4종 월간 재무 리포트(A4 PDF·PNG·CSV·Markdown)를 180 kB 경량 번들로 완결한 Local-First 가계부 PWA입니다.",
     purpose:
       "결제 직후 한 줄만 적으면 날짜·금액·카테고리가 구조화된 데이터로 즉시 변환되고, 중앙 DB 서버 비용 없이 멀티 디바이스 동기화와 월말 결산 보고서까지 스스로 완결할 수 있게 만들기 위해 제작했습니다.",
     role: "Product Design, Brand Identity, Sync Engine & Frontend Architecture",
@@ -181,7 +181,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
     highlights: [
       '"어제 초밥 1.8만", "+18만5천 급여", "#모임 선물 3만" 등 구어체·복합 단위·연말연초 연도 경계를 0ms로 파싱하고 `?q=` URL 딥링크·빈도 기반 스마트 추천 칩·커스텀 카테고리 CRUD를 지원하는 3초 입력 바 구현',
       "IndexedDB(Dexie)와 Google Drive API v3(`appDataFolder`) 간 항목별 `updatedAt` LWW 병합·90일 삭제 Tombstone·샘플 데이터 보호 동기화 및 고정비·구독 자동 반복(결정적 ID 중복 차단) 엔진 구축",
-      "외부 차트·PDF 라이브러리 없이 커스텀 SVG 차트, 토스형 월간 소비 캘린더, A4 PDF·HTML5 Canvas 1080×1350 요약 카드 PNG·월별 CSV·마크다운 리포트와 핵심 로직 단위 테스트(`node --test` 12건) 구축",
+      "외부 차트·PDF 라이브러리 없이 커스텀 SVG 차트, 반응형 토스형 소비 캘린더, 벡터 SVG 일별 막대 차트·AD3 브랜드 헤더·5종 결산 인사이트(주말/평일 패턴 포함)를 담은 A4 PDF·Canvas 1080×1350 PNG·CSV·마크다운 리포트 및 핵심 단위 테스트(`node --test` 13건) 구축",
     ],
     problem: {
       discovered:
@@ -223,7 +223,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
         layer: "Analytics & Report",
         title: "Custom SVG Charts, Calendar & 4-Format Monthly Export",
         detail:
-          "남은 예정 고정비 차감 하루 권장 예산, 클릭 필터링 차트·소비 캘린더, A4 `@media print` PDF·Canvas 1080×1350 PNG·월별 CSV·마크다운 리포트 제공",
+          "남은 예정 고정비 차감 하루 권장 예산, 클릭 필터링 차트·모바일 축약 표기 소비 캘린더, 인라인 SVG 막대 차트·5종 소비 패턴 인사이트를 포함한 A4 `@media print` PDF·Canvas 1080×1350 PNG·월별 CSV·마크다운 리포트 제공",
       },
       {
         layer: "PWA & Quality",
@@ -258,7 +258,7 @@ export const PROJECTS_DETAIL: Record<string, ProjectDetailData> = {
         solution:
           "날짜 토큰을 금액 파싱 전에 선제 추출하며 180일 미래 연도 역보정 및 `getMonth()/getDate()` 유효성 역검증을 적용하고, `node --test` 단위 테스트로 고정했습니다.",
         outcome:
-          "혼합 숫자·연말연초 입력에서도 오분류를 차단하고 12개 핵심 회귀 테스트가 100ms 이내에 통과하는 신뢰도를 확보했습니다.",
+          "혼합 숫자·연말연초·동점 키워드 입력에서도 오분류를 차단하고 13개 핵심 회귀 테스트가 100ms 이내에 통과하는 신뢰도를 확보했습니다.",
       },
       {
         problem:

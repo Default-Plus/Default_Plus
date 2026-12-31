@@ -28,7 +28,7 @@ Next.js 16 (App Router / Turbopack) + React Three Fiber 기반으로 제작된 �
 ### 2. 셈 / Sem (3-Second Quick Entry & Local-First Personal Ledger PWA)
 - **Repository**: [Default-Plus/sem-ledger](https://github.com/Default-Plus/sem-ledger)
 - **Live Demo**: [sem-ledger.vercel.app](https://sem-ledger.vercel.app/)
-- **Stack**: Next.js 15, TypeScript, Tailwind CSS, Dexie.js (IndexedDB), PWA
+- **Stack**: Next.js 15, TypeScript, Tailwind CSS, Dexie.js (IndexedDB), Google Drive API v3, PWA
 
 ### 3. 찬 / Chan (One-Line Natural-Language Fridge & Shopping Loop PWA)
 - **Repository**: [Default-Plus/chan-fridge](https://github.com/Default-Plus/chan-fridge)
